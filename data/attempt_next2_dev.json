@@ -1,0 +1,357 @@
+{
+ "period": "2025-09-20..2026-09-20",
+ "seed": 0,
+ "rows": [
+  {
+   "horizon_h": 6,
+   "arm": "base",
+   "n": 43775,
+   "mae": 3.1759,
+   "gain_pct": 0.0,
+   "n_season": 10320,
+   "mae_season": 2.8752
+  },
+  {
+   "horizon_h": 6,
+   "arm": "pair",
+   "n": 43775,
+   "mae": 3.102,
+   "gain_pct": 2.32,
+   "n_season": 10320,
+   "mae_season": 2.8102
+  },
+  {
+   "horizon_h": 6,
+   "arm": "path",
+   "n": 43775,
+   "mae": 3.1055,
+   "gain_pct": 2.21,
+   "n_season": 10320,
+   "mae_season": 2.8059
+  },
+  {
+   "horizon_h": 6,
+   "arm": "nb",
+   "n": 43775,
+   "mae": 3.0939,
+   "gain_pct": 2.58,
+   "n_season": 10320,
+   "mae_season": 2.7985
+  },
+  {
+   "horizon_h": 6,
+   "arm": "delta",
+   "n": 43775,
+   "mae": 3.2135,
+   "gain_pct": -1.18,
+   "n_season": 10320,
+   "mae_season": 2.9857
+  },
+  {
+   "horizon_h": 6,
+   "arm": "pairdelta",
+   "n": 43775,
+   "mae": 3.1912,
+   "gain_pct": -0.48,
+   "n_season": 10320,
+   "mae_season": 2.9368
+  },
+  {
+   "horizon_h": 6,
+   "arm": "l2",
+   "n": 43775,
+   "mae": 3.1501,
+   "gain_pct": 0.81,
+   "n_season": 10320,
+   "mae_season": 2.8776
+  },
+  {
+   "horizon_h": 6,
+   "arm": "all",
+   "n": 43775,
+   "mae": 3.0977,
+   "gain_pct": 2.46,
+   "n_season": 10320,
+   "mae_season": 2.8036
+  },
+  {
+   "horizon_h": 6,
+   "arm": "alll2",
+   "n": 43775,
+   "mae": 3.1356,
+   "gain_pct": 1.27,
+   "n_season": 10320,
+   "mae_season": 2.8506
+  },
+  {
+   "horizon_h": 6,
+   "arm": "pair+l2",
+   "n": 43775,
+   "mae": 3.0892,
+   "gain_pct": 2.73,
+   "n_season": 10320,
+   "mae_season": 2.8126
+  },
+  {
+   "horizon_h": 6,
+   "arm": "path+pairdelta",
+   "n": 43775,
+   "mae": 3.0851,
+   "gain_pct": 2.86,
+   "n_season": 10320,
+   "mae_season": 2.8169
+  },
+  {
+   "horizon_h": 6,
+   "arm": "path+l2",
+   "n": 43775,
+   "mae": 3.0892,
+   "gain_pct": 2.73,
+   "n_season": 10320,
+   "mae_season": 2.8094
+  },
+  {
+   "horizon_h": 6,
+   "arm": "all+l2",
+   "n": 43775,
+   "mae": 3.08,
+   "gain_pct": 3.02,
+   "n_season": 10320,
+   "mae_season": 2.7956
+  },
+  {
+   "horizon_h": 12,
+   "arm": "base",
+   "n": 43745,
+   "mae": 3.8134,
+   "gain_pct": 0.0,
+   "n_season": 10320,
+   "mae_season": 3.5298
+  },
+  {
+   "horizon_h": 12,
+   "arm": "pair",
+   "n": 43745,
+   "mae": 3.7024,
+   "gain_pct": 2.91,
+   "n_season": 10320,
+   "mae_season": 3.4049
+  },
+  {
+   "horizon_h": 12,
+   "arm": "path",
+   "n": 43745,
+   "mae": 3.6931,
+   "gain_pct": 3.15,
+   "n_season": 10320,
+   "mae_season": 3.3837
+  },
+  {
+   "horizon_h": 12,
+   "arm": "nb",
+   "n": 43745,
+   "mae": 3.6958,
+   "gain_pct": 3.08,
+   "n_season": 10320,
+   "mae_season": 3.4085
+  },
+  {
+   "horizon_h": 12,
+   "arm": "delta",
+   "n": 43745,
+   "mae": 3.8389,
+   "gain_pct": -0.67,
+   "n_season": 10320,
+   "mae_season": 3.5818
+  },
+  {
+   "horizon_h": 12,
+   "arm": "pairdelta",
+   "n": 43745,
+   "mae": 3.7707,
+   "gain_pct": 1.12,
+   "n_season": 10320,
+   "mae_season": 3.4702
+  },
+  {
+   "horizon_h": 12,
+   "arm": "l2",
+   "n": 43745,
+   "mae": 3.7675,
+   "gain_pct": 1.2,
+   "n_season": 10320,
+   "mae_season": 3.5015
+  },
+  {
+   "horizon_h": 12,
+   "arm": "all",
+   "n": 43745,
+   "mae": 3.6953,
+   "gain_pct": 3.1,
+   "n_season": 10320,
+   "mae_season": 3.3882
+  },
+  {
+   "horizon_h": 12,
+   "arm": "alll2",
+   "n": 43745,
+   "mae": 3.7396,
+   "gain_pct": 1.94,
+   "n_season": 10320,
+   "mae_season": 3.4295
+  },
+  {
+   "horizon_h": 12,
+   "arm": "pair+l2",
+   "n": 43745,
+   "mae": 3.7016,
+   "gain_pct": 2.93,
+   "n_season": 10320,
+   "mae_season": 3.4247
+  },
+  {
+   "horizon_h": 12,
+   "arm": "path+pairdelta",
+   "n": 43745,
+   "mae": 3.7035,
+   "gain_pct": 2.88,
+   "n_season": 10320,
+   "mae_season": 3.4048
+  },
+  {
+   "horizon_h": 12,
+   "arm": "path+l2",
+   "n": 43745,
+   "mae": 3.6881,
+   "gain_pct": 3.29,
+   "n_season": 10320,
+   "mae_season": 3.407
+  },
+  {
+   "horizon_h": 12,
+   "arm": "all+l2",
+   "n": 43745,
+   "mae": 3.6823,
+   "gain_pct": 3.44,
+   "n_season": 10320,
+   "mae_season": 3.3808
+  },
+  {
+   "horizon_h": 24,
+   "arm": "base",
+   "n": 43685,
+   "mae": 4.0959,
+   "gain_pct": 0.0,
+   "n_season": 10320,
+   "mae_season": 3.7148
+  },
+  {
+   "horizon_h": 24,
+   "arm": "pair",
+   "n": 43685,
+   "mae": 4.0263,
+   "gain_pct": 1.7,
+   "n_season": 10320,
+   "mae_season": 3.6349
+  },
+  {
+   "horizon_h": 24,
+   "arm": "path",
+   "n": 43685,
+   "mae": 4.0047,
+   "gain_pct": 2.23,
+   "n_season": 10320,
+   "mae_season": 3.6172
+  },
+  {
+   "horizon_h": 24,
+   "arm": "nb",
+   "n": 43685,
+   "mae": 3.9898,
+   "gain_pct": 2.59,
+   "n_season": 10320,
+   "mae_season": 3.6029
+  },
+  {
+   "horizon_h": 24,
+   "arm": "delta",
+   "n": 43685,
+   "mae": 4.1114,
+   "gain_pct": -0.38,
+   "n_season": 10320,
+   "mae_season": 3.7918
+  },
+  {
+   "horizon_h": 24,
+   "arm": "pairdelta",
+   "n": 43685,
+   "mae": 4.0313,
+   "gain_pct": 1.58,
+   "n_season": 10320,
+   "mae_season": 3.6903
+  },
+  {
+   "horizon_h": 24,
+   "arm": "l2",
+   "n": 43685,
+   "mae": 4.0615,
+   "gain_pct": 0.84,
+   "n_season": 10320,
+   "mae_season": 3.7434
+  },
+  {
+   "horizon_h": 24,
+   "arm": "all",
+   "n": 43685,
+   "mae": 3.9872,
+   "gain_pct": 2.65,
+   "n_season": 10320,
+   "mae_season": 3.6053
+  },
+  {
+   "horizon_h": 24,
+   "arm": "alll2",
+   "n": 43685,
+   "mae": 4.0171,
+   "gain_pct": 1.92,
+   "n_season": 10320,
+   "mae_season": 3.6986
+  },
+  {
+   "horizon_h": 24,
+   "arm": "pair+l2",
+   "n": 43685,
+   "mae": 4.0072,
+   "gain_pct": 2.17,
+   "n_season": 10320,
+   "mae_season": 3.6558
+  },
+  {
+   "horizon_h": 24,
+   "arm": "path+pairdelta",
+   "n": 43685,
+   "mae": 3.9783,
+   "gain_pct": 2.87,
+   "n_season": 10320,
+   "mae_season": 3.6156
+  },
+  {
+   "horizon_h": 24,
+   "arm": "path+l2",
+   "n": 43685,
+   "mae": 3.971,
+   "gain_pct": 3.05,
+   "n_season": 10320,
+   "mae_season": 3.6163
+  },
+  {
+   "horizon_h": 24,
+   "arm": "all+l2",
+   "n": 43685,
+   "mae": 3.9551,
+   "gain_pct": 3.44,
+   "n_season": 10320,
+   "mae_season": 3.6111
+  }
+ ]
+}

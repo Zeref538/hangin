@@ -38,9 +38,11 @@ ARMS = {
     "delta": ([], True, None),
     "pairdelta": (PAIR, True, None),
     "l2": (PAIR, False, "squared_error"),
+    "all": (PAIR + PATH + NB, False, None),
+    "alll2": (PAIR + PATH + NB, False, "squared_error"),
 }
 # holdout candidate per horizon, filled in from the development table BEFORE scoring
-CANDIDATE = {}  # horizon -> list of arms whose predictions are averaged
+CANDIDATE = {h: ["all", "alll2"] for h in HORIZONS}  # their predictions are averaged
 
 
 def build(df, w, h):
@@ -108,6 +110,7 @@ def dev():
         preds["pair+l2"] = (preds["pair"] + preds["l2"]) / 2
         preds["path+pairdelta"] = (preds["path"] + preds["pairdelta"]) / 2
         preds["path+l2"] = (preds["path"] + preds["l2"]) / 2
+        preds["all+l2"] = (preds["all"] + preds["alll2"]) / 2
         base = np.mean(np.abs(y - preds["base"]))
         for a, p in preds.items():
             err = np.abs(y - p)
