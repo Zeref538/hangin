@@ -1,0 +1,96 @@
+{
+ "plan": "docs/ATTEMPT_NEXT_2.md",
+ "holdout": "2026-09-21..2026-12-15",
+ "horizons": [
+  {
+   "horizon_h": 6,
+   "candidate": [
+    "all",
+    "alll2"
+   ],
+   "n_train": 181005,
+   "n_test": 10320,
+   "n_days": 86,
+   "naive_mae": 4.0951,
+   "base_seeds": [
+    2.6524,
+    2.6615,
+    2.6576
+   ],
+   "cand_seeds": [
+    2.6255,
+    2.6316,
+    2.6296
+   ],
+   "base_mae": 2.6572,
+   "cand_mae": 2.6289,
+   "gain_pct": 1.06,
+   "noise_3x_range": 0.0276,
+   "diff_ci95": [
+    -0.0835,
+    0.0283
+   ],
+   "wins": false
+  },
+  {
+   "horizon_h": 12,
+   "candidate": [
+    "all",
+    "alll2"
+   ],
+   "n_train": 180975,
+   "n_test": 10320,
+   "n_days": 86,
+   "naive_mae": 5.2524,
+   "base_seeds": [
+    3.0986,
+    3.0875,
+    3.0933
+   ],
+   "cand_seeds": [
+    3.0542,
+    3.0416,
+    3.0424
+   ],
+   "base_mae": 3.0931,
+   "cand_mae": 3.0461,
+   "gain_pct": 1.52,
+   "noise_3x_range": 0.038,
+   "diff_ci95": [
+    -0.1332,
+    0.0362
+   ],
+   "wins": false
+  },
+  {
+   "horizon_h": 24,
+   "candidate": [
+    "all",
+    "alll2"
+   ],
+   "n_train": 180915,
+   "n_test": 10320,
+   "n_days": 86,
+   "naive_mae": 3.7049,
+   "base_seeds": [
+    3.2386,
+    3.2194,
+    3.2271
+   ],
+   "cand_seeds": [
+    3.1463,
+    3.1358,
+    3.1337
+   ],
+   "base_mae": 3.2284,
+   "cand_mae": 3.1386,
+   "gain_pct": 2.78,
+   "noise_3x_range": 0.0574,
+   "diff_ci95": [
+    -0.1753,
+    -0.0081
+   ],
+   "wins": true
+  }
+ ]
+}
