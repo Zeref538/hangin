@@ -52,6 +52,8 @@ dry-season months. The honest headline is the **full-year walk-forward test**
 | 24h | 4.09 | 4.28 | 4.74 | +13.6% | 81.0% |
 - Models go stale: `retrain.yml` runs `ml/refit.py` monthly; ships only if better on
   average vs the live model on the last 30 days (≤2% worse on any one horizon).
+- 24 h is a two-loss blend with extra inputs (`C.BLEND_HORIZONS`, docs/ATTEMPT_NEXT_2.md).
+  Forecast code reads each model's own `feature_names_in_`.
 - Models live in the `models` GitHub Release, NOT git. `gh release download models -D data/models`.
 - Live scorecard: `data/forecast_log.csv` (ours vs Open-Meteo vs naive), started 2026-09-27.
 - Map labels are Esri: CARTO tiles began returning an "API KEY REQUIRED" stamp.

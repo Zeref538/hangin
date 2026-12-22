@@ -55,3 +55,22 @@ A horizon wins only if all three hold:
 3. A paired bootstrap over whole days (2,000 draws, seed 0) puts the 95% interval of the MAE difference below zero.
 
 A horizon that does not win keeps its current model. If none wins, nothing ships. The holdout is scored once: no changed features and no second run.
+
+## Results
+
+Scored once on 2026-12-23 (`python ml/attempt_next2.py holdout`, full output in `data/attempt_next2.json`). Each horizon: 10,320 hours, 86 days, 5 cities, 3 seeds. MAE in ug/m3.
+
+| Horizon | Naive | Baseline | Candidate | Gain | 3x seed range | 95% interval of the difference | Wins |
+|--|--|--|--|--|--|--|--|
+| 6 h | 4.095 | 2.657 | 2.629 | 1.06% | 0.028 | -0.084 to +0.028 | no |
+| 12 h | 5.252 | 3.093 | 3.046 | 1.52% | 0.038 | -0.133 to +0.036 | no |
+| 24 h | 3.705 | 3.228 | 3.139 | 2.78% | 0.057 | -0.175 to -0.008 | **yes** |
+
+- 24 h wins on all three tests, so it gets the new model. The interval's upper end is close to zero: the gain is real by the rule but small and not certain to be 2% or more.
+- 6 and 12 h gained on average but under the bar, and their intervals include zero. They keep their models.
+- One part of the year only (2026-09-21 to 2026-12-15).
+- Against the naive guess, 24 h goes from +12.9% to +15.3% on these days.
+
+### Likely-range band for the new 24 h model
+
+Measured on the spent test year (development data, n = 43,685), same method as `ml/intervals.py`: coverage 83.9% (below 5.2%, above 11.0%), median width 11.0. With the current inputs on the same run: 81.2%, width 10.6.

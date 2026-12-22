@@ -16,6 +16,12 @@ Moved out of CLAUDE.md on 2026-09-30 (status goes stale there).
 - [x] Hourly refresh survives one city's Open-Meteo timeout (4 of the last 200 runs failed that way)
 - [x] Phase 3 layout: John waived the sign-off on 2026-10-01
 
+## Second attempt (docs/ATTEMPT_NEXT_2.md)
+
+- [x] Holdout scored once: 24 h passed (2.8%), 6 and 12 h did not
+- [x] Live path, monthly retrain and train/serve test for the 24 h blend
+- [ ] After merge: run the Retrain models workflow and check the gate shipped the 24 h blend
+
 ## Claude Tasks
 
 LSTM vs HistGradientBoosting on the full-year test (`docs/LSTM_PLAN.md`):

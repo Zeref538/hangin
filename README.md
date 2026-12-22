@@ -57,13 +57,29 @@ Open-Meteo's own forecast is logged too, but **not scored**. The "real" values c
 from the same CAMS model that produces that forecast, so it would be graded against
 itself (its first 5 graded forecasts all missed by exactly 0.00).
 
-### Tried and not shipped: improving the 24 h forecast
+### Second attempt at the 24 h forecast: a small win
+A second pre-registered test ([`docs/ATTEMPT_NEXT_2.md`](docs/ATTEMPT_NEXT_2.md)) used data no
+model change had been judged on: 2026-09-21 to 2026-12-15 (86 days, 10,320 city-hours per
+horizon, 3 seeds). The new version averages two tree models (absolute and squared error) and
+adds day-ahead wind and rain, the same-hour 7-day mean and the other cities' current PM2.5.
+
+| Horizon | Naive MAE | Old inputs and model | New | Error cut | Passed the rule |
+|--|--|--|--|--|--|
+| 6 h | 4.10 | 2.66 | 2.63 | 1.1% | no |
+| 12 h | 5.25 | 3.09 | 3.05 | 1.5% | no |
+| 24 h | 3.70 | 3.23 | 3.14 | 2.8% | yes |
+
+Only 24 h uses the new version. The win is modest: the 95% range of the improvement
+(0.008 to 0.175 µg/m³) only just excludes zero, and these months say nothing about
+February to August. The main results table above still describes the old 24 h model.
+
+### First attempt: under the bar, not shipped
 A pre-registered attempt ([`docs/ATTEMPT_NEXT.md`](docs/ATTEMPT_NEXT.md)) added
 (1) the day-ahead forecast of wind and rain at the target hour, as it was issued at the
 time, and (2) the average PM2.5 at the same hour over the past 7 days. Both together cut
 24 h error from 4.09 to 4.02 (3 seeds), which is real but only 1.8%, under the 2% bar set
-before running. The live model stays. The same features helped 6 h and 12 h more
-(+1.5 and +1.7 points of lift), which is left for a separate test.
+before running. The live model stayed. The same features helped 6 h and 12 h more
+(+1.5 and +1.7 points of lift), which the second attempt tested.
 
 ### Tried and not shipped: an LSTM
 An LSTM read the last 48 hours of raw readings and predicted all four horizons at
@@ -120,7 +136,8 @@ python ml/make_figure.py  # rebuilds docs/backtest.png
 ```
 Times measured on a laptop CPU; no GPU, no cost (the data is free). The live models
 are published as the [`models` release](https://github.com/Zeref538/hangin/releases/tag/models):
-`gh release download models -D data/models`.
+`gh release download models -D data/models`. `walkforward.py`, `intervals.py` and `live_eval.py`
+score the models `tune.py` writes, not the released 24 h blend.
 
 ## License
 MIT. See [LICENSE](LICENSE).
