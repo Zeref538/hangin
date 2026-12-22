@@ -49,24 +49,30 @@ def main():
     cal_start = gate_start - pd.Timedelta(days=CAL_DAYS)
     print(f"{len(df)} rows through {end:%Y-%m-%d}; gate from {gate_start:%Y-%m-%d}")
 
+    prev = pd.concat([C.fetch_prevday(c, start_date=START, end_date=END) for c in C.CITIES])
+
     new, report = {}, []
     for h in C.HORIZONS:
         live = pickle.load(open(MODELS / f"model_h{h}.pkl", "rb"))
-        f = C.make_features(df, horizon=h).dropna(subset=["target", "pm2_5", "pm2_5_lag1"])
+        f = C.add_extra_features(C.make_features(df, horizon=h), prev, h)
+        f = f.dropna(subset=["target", "pm2_5", "pm2_5_lag1"])
+        if h in C.BLEND_HORIZONS:
+            recipe, cols = C.blend(live), C.FEATURES + C.EXTRA_FEATURES
+        else:
+            recipe, cols = clone(live).set_params(random_state=0), C.FEATURES
         gate = f[f["time"] >= gate_start]
         cal = before(f[f["time"] >= cal_start], gate_start, h)
 
-        cand = clone(live).set_params(random_state=0).fit(
-            before(f, gate_start, h)[C.FEATURES], before(f, gate_start, h)["target"])
+        cand = recipe.fit(before(f, gate_start, h)[cols], before(f, gate_start, h)["target"])
         y = gate["target"].values
-        c_mae = mae(y, np.clip(cand.predict(gate[C.FEATURES]), 0, None))
-        l_mae = mae(y, np.clip(live.predict(gate[C.FEATURES]), 0, None))
+        c_mae = mae(y, np.clip(cand.predict(gate[cols]), 0, None))
+        l_mae = mae(y, np.clip(live.predict(gate[list(live.feature_names_in_)]), 0, None))
         n_mae = mae(y, gate["pm2_5"])
 
         tr = before(f, cal_start, h)
-        qm = [clone(live).set_params(loss="quantile", quantile=q, random_state=0)
-              .fit(tr[C.FEATURES], tr["target"]) for q in QS]
-        lo, hi = (m.predict(cal[C.FEATURES]) for m in qm)
+        qm = [clone(C.base_recipe(live)).set_params(loss="quantile", quantile=q, random_state=0)
+              .fit(tr[cols], tr["target"]) for q in QS]
+        lo, hi = (m.predict(cal[cols]) for m in qm)
         miss = np.maximum(lo - cal["target"].values, cal["target"].values - hi)
         margin = float(np.quantile(miss, 0.8))
 

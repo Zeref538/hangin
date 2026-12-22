@@ -31,24 +31,61 @@ def load_models():
                 "margin": meta["margins"][str(h)]} for h in C.HORIZONS}, meta
 
 
-def city_payload(city, models, now_ph, log_rows, actuals):
-    raw = C.fetch_recent(city, past_days=3)
+PAST_DAYS = 8  # the same-hour 7-day mean needs a week of history
+
+
+def observed(raw, now_ph):
+    """Drop the forecast rows fetch_recent also returns."""
+    return raw[(raw["time"] <= now_ph) & raw["pm2_5"].notna()]
+
+
+def recent(city, cache):
+    """fetch_recent once per city per run; a failure is remembered, not retried."""
+    if city["id"] not in cache:
+        try:
+            cache[city["id"]] = C.fetch_recent(city, past_days=PAST_DAYS)
+        except requests.RequestException as e:
+            cache[city["id"]] = e
+    if isinstance(cache[city["id"]], Exception):
+        raise cache[city["id"]]
+    return cache[city["id"]]
+
+
+def neighbours(now_ph, cache):
+    """The training cities' current readings; one that cannot be fetched is left out."""
+    frames = []
+    for c in C.CITIES:
+        try:
+            frames.append(observed(recent(c, cache), now_ph))
+        except requests.RequestException:
+            pass
+    return C.make_features(pd.concat(frames)) if frames else None
+
+
+def city_payload(city, models, now_ph, log_rows, actuals, cache):
+    raw = recent(city, cache)
     # Open-Meteo's own forecast for the coming hours, to score ours against
     om = raw[raw["time"] > now_ph].set_index("time")["pm2_5"]
-    df = raw
     for t, v in raw[(raw["time"] <= now_ph) & raw["pm2_5"].notna()][["time", "pm2_5"]].values:
         actuals[(city["id"], pd.Timestamp(t))] = float(v)
-    # keep only observed hours (fetch_recent also returns forecast rows)
-    df = df[(df["time"] <= now_ph) & df["pm2_5"].notna()]
-    feat = C.make_features(df)
+    feat = C.make_features(observed(raw, now_ph))
     feat = feat[feat["pm2_5"].notna()]  # model tolerates NaN features, not a NaN "now"
     latest = feat.iloc[-1]
 
     forecast = []
-    X = latest[C.FEATURES].to_frame().T.astype(float)
+    prev = ref = None
+    # each model says which inputs it was trained on, so older models keep working
+    if any(set(models[h]["mid"].feature_names_in_) - set(C.FEATURES) for h in C.HORIZONS):
+        prev = C.fetch_prevday(city, past_days=1, forecast_days=2)
+        ref = neighbours(now_ph, cache)
     now_pm = float(latest["pm2_5"])
     for h in C.HORIZONS:
         m = models[h]
+        cols = list(m["mid"].feature_names_in_)
+        row = latest
+        if set(cols) - set(C.FEATURES):
+            row = C.add_extra_features(feat, prev, h, ref).iloc[-1]
+        X = row[cols].to_frame().T.astype(float)
         pm = max(0.0, float(m["mid"].predict(X)[0]))
         lo = max(0.0, float(m["lo"].predict(X)[0]) - m["margin"])
         hi = max(pm, float(m["hi"].predict(X)[0]) + m["margin"])
@@ -148,10 +185,11 @@ def main():
     prev_city = {c["id"]: c for c in prev["cities"]}
 
     cities, log_rows, actuals, failed = [], [], {}, []
+    cache = {}
     for city in C.ALL_CITIES:
         print(f"forecasting {city['name']} ...")
         try:
-            cities.append(city_payload(city, models, now_ph, log_rows, actuals))
+            cities.append(city_payload(city, models, now_ph, log_rows, actuals, cache))
         except requests.RequestException as e:  # the fetch is city_payload's first step, so nothing half-written
             print(f"  FAILED ({e}); keeping its last forecast")
             failed.append(city["id"])

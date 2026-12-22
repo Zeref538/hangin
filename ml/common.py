@@ -5,10 +5,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
+from sklearn.base import clone
+from sklearn.ensemble import VotingRegressor
 
 AQ_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 WX_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 WX_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+# past weather forecasts as they were issued about a day before each hour
+PREV_URL = "https://previous-runs-api.open-meteo.com/v1/forecast"
+PREV_VARS = ["precipitation_previous_day1", "wind_speed_10m_previous_day1",
+             "wind_direction_10m_previous_day1"]
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -81,6 +87,13 @@ FEATURES = BASE_COLS + TIME_COLS + LAG_COLS + ROLL_COLS + GEO_COLS
 # cities outside the training five get NaN -> treated as missing, which HGB handles
 CITY_CODE = {c["id"]: i for i, c in enumerate(CITIES)}
 CAT_IDX = [FEATURES.index("city_code")]
+
+# horizons served by the two-loss blend with the extra inputs (docs/ATTEMPT_NEXT_2.md)
+BLEND_HORIZONS = [24]
+# appended after FEATURES, built by add_extra_features
+EXTRA_FEATURES = ["fc_precip_t", "fc_wind_t", "fc_wind_u_t", "fc_wind_v_t", "pm2_5_samehour_7d",
+                  "fc_precip_path", "fc_wind_path", "fc_u_path", "fc_v_path",
+                  "pm2_5_nb", "pm2_5_nb_diff"]
 
 # physical sanity caps for cleaning (µg/m³)
 _CAPS = {"pm2_5": 1000, "pm10": 2000, "nitrogen_dioxide": 1000, "ozone": 1000,
@@ -195,6 +208,66 @@ def make_features(df, horizon=None):
             g["target"] = g["pm2_5"].shift(-horizon)
         out.append(g)
     return pd.concat(out).sort_values(["time", "city"]).reset_index(drop=True)
+
+
+def fetch_prevday(city, **span):
+    """Day-ahead weather forecasts. span: start_date/end_date or past_days/forecast_days."""
+    h = _get(PREV_URL, {"latitude": city["lat"], "longitude": city["lon"],
+                        "hourly": ",".join(PREV_VARS), "timezone": "Asia/Manila", **span})["hourly"]
+    df = pd.DataFrame(h)
+    df["time"] = pd.to_datetime(df["time"])
+    df["city"] = city["id"]
+    return df
+
+
+def add_extra_features(f, prev, h, ref=None):
+    """Inputs of the blended models, for training and live use alike.
+
+    f    make_features output (needs at least 7 days of history per city)
+    prev fetch_prevday rows, reaching h hours past the last hour of f
+    ref  make_features output holding the training cities, if f does not
+    Every forecast value used was issued about 24 h before its hour, so h <= 24
+    means nothing is newer than the issue time.
+    """
+    ahead = []
+    for city, p in prev.groupby("city", sort=False):
+        p = p.drop_duplicates("time").set_index("time").sort_index().asfreq("h")
+        speed = p["wind_speed_10m_previous_day1"].astype(float)
+        wd = np.deg2rad(p["wind_direction_10m_previous_day1"].astype(float))
+        rain = p["precipitation_previous_day1"].astype(float)
+        out = pd.DataFrame({"city": city}, index=p.index)
+        for at_target, path, s in (("fc_precip_t", "fc_precip_path", rain),
+                                   ("fc_wind_t", "fc_wind_path", speed),
+                                   ("fc_wind_u_t", "fc_u_path", speed * np.sin(wd)),
+                                   ("fc_wind_v_t", "fc_v_path", speed * np.cos(wd))):
+            out[at_target] = s.shift(-h)
+            # mean over the hours (t, t+h]
+            out[path] = s.rolling(h, min_periods=max(1, h // 2)).mean().shift(-h)
+        ahead.append(out.reset_index())
+    ref = f if ref is None else ref
+    f = f.merge(pd.concat(ahead), on=["city", "time"], how="left")
+    g = f.groupby("city", sort=False)
+    # mean PM2.5 at the target's hour of day over the 7 days up to now
+    f["pm2_5_samehour_7d"] = pd.concat(
+        [g["pm2_5"].shift(24 * k - h) for k in range(1, 8)], axis=1).mean(axis=1)
+    # mean of the other training cities right now
+    now = ref[ref["city"].isin(CITY_CODE)].groupby("time")["pm2_5"]
+    own = f["pm2_5"].where(f["city"].isin(CITY_CODE))
+    n = f["time"].map(now.count()) - own.notna()
+    f["pm2_5_nb"] = (f["time"].map(now.sum()) - own.fillna(0)) / n.where(n > 0)
+    f["pm2_5_nb_diff"] = f["pm2_5_nb"] - f["pm2_5"]
+    return f
+
+
+def base_recipe(model):
+    """The single tree model inside a blend (or the model itself)."""
+    return model.estimators[0][1] if isinstance(model, VotingRegressor) else model
+
+
+def blend(model):
+    """Average of the same trees with absolute-error and squared-error loss."""
+    base = clone(base_recipe(model)).set_params(loss="absolute_error", random_state=0)
+    return VotingRegressor([("abs", base), ("sq", clone(base).set_params(loss="squared_error"))])
 
 
 # US EPA PM2.5 AQI breakpoints, 2024 revision ("Good" ends at 9.0, was 12.0):
