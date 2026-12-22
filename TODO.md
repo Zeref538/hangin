@@ -20,7 +20,7 @@ Moved out of CLAUDE.md on 2026-09-30 (status goes stale there).
 
 - [x] Holdout scored once: 24 h passed (2.8%), 6 and 12 h did not
 - [x] Live path, monthly retrain and train/serve test for the 24 h blend
-- [ ] After merge: run the Retrain models workflow and check the gate shipped the 24 h blend
+- [x] After merge: run the Retrain models workflow and check the gate shipped the 24 h blend
 
 ## Claude Tasks
 
