@@ -35,7 +35,7 @@ ml/
   common.py   # CITIES, HORIZONS, fetch_history/fetch_recent, make_features, pm25_to_aqi (EPA AQI)
   train.py    # pooled multi-horizon training -> data/models/model_h{1,6,12,24}.pkl + data/backtest.json
 data/         # parquet + model pkls + backtest.json (parquet & pkls are gitignored)
-web/          # React+Vite dashboard (NOT built yet); web/public/ will hold generated JSON
+web/          # React+Vite site; look and rules in DESIGN.md; forecasts in web/public/forecasts.json
 ```
 Run training: `pip install -r requirements.txt` then `python ml/train.py` (from repo root,
 or `cd ml && python train.py`). Takes ~2–4 min (fetches ~131k rows).
