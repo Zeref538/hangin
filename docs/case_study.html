@@ -60,14 +60,14 @@
       </dl>
       <div class="side-cta">
         <a class="pill" href="/">Open the live forecast</a>
-        <p class="small muted">Refreshed about every hour. Free, no login.</p>
+        <p class="small muted">Refreshed about 3 times a day. Free, no login.</p>
       </div>
     </div>
     <div class="console-main">
       <p class="caps">What this project shows</p>
       <p class="display">A forecast is only worth what it beats. <span class="it">So it is graded on air it never saw.</span></p>
       <ol class="steps">
-        <li><span class="it">01</span><b>Fetch</b>Free air and weather data for 5 cities, every hour.</li>
+        <li><span class="it">01</span><b>Fetch</b>Free hourly air and weather data for 5 cities.</li>
         <li><span class="it">02</span><b>Forecast</b>One model per horizon, with a likely range around each guess.</li>
         <li><span class="it">03</span><b>Grade</b>Every forecast is scored once its hour arrives.</li>
       </ol>
@@ -197,7 +197,7 @@
   </p>
   <ul>
     <li><b>Data:</b> Open-Meteo, free and keyless: CAMS air quality plus weather archive and forecast.</li>
-    <li><b>Live:</b> a GitHub Action runs the forecast about every hour and republishes the dashboard.</li>
+    <li><b>Live:</b> a GitHub Action is set to run every hour and republish the dashboard. GitHub often starts it late: the middle gap was 8.2 hours across 100 runs (Nov 17 to Dec 24, 2026).</li>
     <li><b>Monthly:</b> a second Action retrains the models and ships them only if they beat the live ones on the latest 30 days.</li>
   </ul>
     </div>

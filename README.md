@@ -48,7 +48,7 @@ so the band catches reality as often as it claims. Raw bands hit only 72–74%;
 calibrated, they hit 81–83% on the unseen year.
 
 ### Live scorecard
-Every hourly forecast is logged to [`data/forecast_log.csv`](data/forecast_log.csv)
+Every forecast is logged to [`data/forecast_log.csv`](data/forecast_log.csv)
 with the naive guess for the same hour, then graded once that hour arrives. The
 dashboard shows the last 30 days. It started on 2026-09-27, so early numbers rest on
 few samples.

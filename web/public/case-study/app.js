@@ -107,8 +107,8 @@ maeChart(); monthChart(); covChart();
     const cell = (label, pm, aqi, cat, range) =>
       `<div class="lc"><span class="lc-h">${label}</span><b>${aqi}</b><span class="lc-c">${cat}</span>` +
       `<span class="lc-r">${pm} &micro;g/m&sup3;${range ? `<br>likely ${range}` : ""}</span></div>`;
-    body.innerHTML = cell("Now", c.now.pm2_5, c.now.aqi, c.now.category) +
-      c.forecast.map(f => cell("In " + f.horizon_h + " h", f.pm2_5, f.aqi, f.category,
+    body.innerHTML = cell("Last reading", c.now.pm2_5, c.now.aqi, c.now.category) +
+      c.forecast.map(f => cell(f.horizon_h + " h later", f.pm2_5, f.aqi, f.category,
         f.low != null ? f.low + " to " + f.high : "")).join("");
   };
   main.forEach(c => {
