@@ -2,7 +2,9 @@ name: Refresh forecasts
 
 on:
   schedule:
-    - cron: "20 * * * *" # hourly at :20 (Open-Meteo updates on the hour)
+    # hourly at :20 (Open-Meteo updates on the hour); GitHub runs only some of these,
+    # so aws/refresh-timer.yaml starts the same workflow through workflow_dispatch
+    - cron: "20 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,11 +12,12 @@ permissions:
 
 concurrency:
   group: refresh
-  cancel-in-progress: true
+  cancel-in-progress: false # an hourly start must never kill a slow run (longest seen: 68 min)
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
