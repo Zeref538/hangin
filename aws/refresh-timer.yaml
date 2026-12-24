@@ -1,0 +1,74 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Hangin hourly timer. EventBridge calls GitHub at :20 every hour to start
+  refresh.yml, because GitHub's own schedule skips most hours.
+
+Parameters:
+  GitHubToken:
+    Type: String
+    NoEcho: true
+    MinLength: 20
+    Description: >-
+      Fine-grained GitHub token for the hangin repo only, with one permission,
+      Actions: Read and write. Paste the token alone, without "Bearer".
+
+Resources:
+  # The token is kept in AWS Secrets Manager by EventBridge, never in this file.
+  GitHubConnection:
+    Type: AWS::Events::Connection
+    Properties:
+      Description: GitHub login for the Hangin timer
+      AuthorizationType: API_KEY
+      AuthParameters:
+        ApiKeyAuthParameters:
+          ApiKeyName: Authorization
+          ApiKeyValue: !Sub "Bearer ${GitHubToken}"
+
+  StartRefresh:
+    Type: AWS::Events::ApiDestination
+    Properties:
+      Description: Starts the Refresh forecasts workflow
+      ConnectionArn: !GetAtt GitHubConnection.Arn
+      HttpMethod: POST
+      InvocationEndpoint: https://api.github.com/repos/Zeref538/hangin/actions/workflows/refresh.yml/dispatches
+      InvocationRateLimitPerSecond: 1
+
+  # Lets the timer do one thing: call the address above.
+  TimerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: start-refresh
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: events:InvokeApiDestination
+                Resource: !GetAtt StartRefresh.Arn
+
+  HourlyTimer:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Every hour at :20, after Open-Meteo updates on the hour
+      ScheduleExpression: cron(20 * * * ? *)
+      State: ENABLED
+      Targets:
+        - Id: github-refresh
+          Arn: !GetAtt StartRefresh.Arn
+          RoleArn: !GetAtt TimerRole.Arn
+          Input: '{"ref":"master"}'
+          # The next hour is soon enough: do not retry for the default 24 hours.
+          RetryPolicy:
+            MaximumRetryAttempts: 2
+            MaximumEventAgeInSeconds: 600
+
+Outputs:
+  TimerName:
+    Description: Open this rule in EventBridge to see its runs or to switch it off
+    Value: !Ref HourlyTimer

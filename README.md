@@ -121,7 +121,7 @@ and `python ml/lstm.py --delta` (about 3 minutes on a laptop CPU).
 ## Stack
 - **ML:** Python · pandas · scikit-learn (`HistGradientBoostingRegressor`)
 - **Web:** React + Vite (dashboard)
-- **Refresh:** scheduled job re-fetches data and republishes forecasts
+- **Refresh:** a GitHub Action re-fetches data and republishes forecasts
 
 ## Run it
 ```bash
@@ -138,6 +138,16 @@ Times measured on a laptop CPU; no GPU, no cost (the data is free). The live mod
 are published as the [`models` release](https://github.com/Zeref538/hangin/releases/tag/models):
 `gh release download models -D data/models`. `walkforward.py`, `intervals.py` and `live_eval.py`
 score the models `tune.py` writes, not the released 24 h blend.
+
+## Hourly timer on AWS (optional)
+GitHub is asked to refresh every hour, but in the last 100 runs its scheduled starts
+came about 8 hours apart. [`aws/refresh-timer.yaml`](aws/refresh-timer.yaml) is a CloudFormation
+template that makes Amazon EventBridge start the same workflow every hour at :20.
+No code runs on AWS.
+
+It needs one input: a fine-grained GitHub token for this repo only, with the single
+permission **Actions: Read and write**. EventBridge keeps it in AWS Secrets Manager.
+When the token expires the timer stops, and GitHub's own schedule carries on.
 
 ## License
 MIT. See [LICENSE](LICENSE).
