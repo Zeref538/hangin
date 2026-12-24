@@ -457,8 +457,7 @@ header.hero .tagline em { color: var(--ink); }
 .trust .subh { font-size: 15px; margin: 22px 0 8px; }
 
 /* ---------- forecast strip ---------- */
-.fstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr)); gap: 12px; }
 .fcell {
   position: relative;
   border: 1px solid var(--border); border-radius: 16px; padding: 16px 16px 14px;

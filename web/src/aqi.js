@@ -32,17 +32,30 @@ export const AQI_META = {
 const FALLBACK = { word: "n/a", bg: "#7d8894", ink: "var(--muted)", glow: "transparent", plain: "" };
 export const catMeta = (category) => AQI_META[category] ?? FALLBACK;
 
-export const fmtTime = (iso) => {
-  const d = new Date(iso);
-  return d.toLocaleString("en-PH", {
-    month: "short", day: "numeric", hour: "numeric", hour12: true,
-  });
+// Open-Meteo times carry no zone and mean Manila time; generated_at is UTC and ends in Z.
+const toDate = (iso) => new Date(iso.endsWith("Z") ? iso : `${iso}+08:00`);
+const PH = { timeZone: "Asia/Manila", hour: "numeric", hour12: true };
+
+export const fmtTime = (iso) =>
+  toDate(iso).toLocaleString("en-PH", { ...PH, month: "short", day: "numeric" });
+
+export const fmtHour = (iso) => toDate(iso).toLocaleString("en-PH", PH);
+
+export const addHours = (iso, h) =>
+  new Date(Date.parse(`${iso}Z`) + h * 36e5).toISOString().slice(0, 16);
+
+export const agoLabel = (iso, at = Date.now()) => {
+  const h = Math.floor((at - toDate(iso)) / 36e5);
+  return h < 1 ? "less than an hour ago" : h === 1 ? "1 hour ago" : `${h} hours ago`;
 };
 
-export const fmtHour = (iso) => {
-  const d = new Date(iso);
-  return d.toLocaleString("en-PH", { hour: "numeric", hour12: true });
-};
+// Forecasts count from the last reading, and GitHub often starts the hourly refresh hours
+// late. Keep the ones still ahead, with `left` = hours from the visitor's clock.
+export const upcoming = (city, at = Date.now()) =>
+  city.forecast
+    .map((f) => ({ ...f, time: addHours(city.now.time, f.horizon_h) }))
+    .filter((f) => toDate(f.time) > at)
+    .map((f) => ({ ...f, left: Math.max(1, Math.round((toDate(f.time) - at) / 36e5)) }));
 
 // "in 1 hour", "in 6 hours", "this time tomorrow"
 export const horizonLabel = (h) =>

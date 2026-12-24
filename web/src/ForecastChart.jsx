@@ -2,7 +2,7 @@ import {
   ResponsiveContainer, ComposedChart, Area, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine, ReferenceArea,
 } from "recharts";
-import { fmtTime, fmtHour } from "./aqi.js";
+import { fmtTime, fmtHour, addHours } from "./aqi.js";
 
 function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
@@ -23,19 +23,15 @@ function ChartTooltip({ active, payload, label }) {
 
 export default function ForecastChart({ city }) {
   const nowT = city.now.time;
-  const nowMs = new Date(nowT).getTime();
 
   const rows = city.history.map((h) => ({
     t: h.time, actual: h.pm2_5, actualArea: h.pm2_5,
   }));
-  // bridge the two series at "now" so the forecast line connects
+  // bridge the two series at the last reading so the forecast line connects
   rows[rows.length - 1].predicted = city.now.pm2_5;
   rows[rows.length - 1].band = [city.now.pm2_5, city.now.pm2_5];
   for (const f of city.forecast) {
-    const t = new Date(nowMs + f.horizon_h * 3600_000);
-    // API times are naive local (Asia/Manila), so format the same way
-    const iso = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}T${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
-    rows.push({ t: iso, predicted: f.pm2_5, band: f.low != null ? [f.low, f.high] : undefined });
+    rows.push({ t: addHours(nowT, f.horizon_h), predicted: f.pm2_5, band: f.low != null ? [f.low, f.high] : undefined });
   }
 
   return (
@@ -66,7 +62,7 @@ export default function ForecastChart({ city }) {
                           offset: 22, style: { fontSize: 11, fill: "var(--muted)" } }} />
           <Tooltip content={<ChartTooltip />} cursor={{ stroke: "var(--border-strong)" }} />
           <ReferenceLine x={nowT} stroke="var(--border-strong)" strokeDasharray="2 3"
-                         label={{ value: "now", position: "insideTopLeft", fontSize: 11,
+                         label={{ value: "last reading", position: "insideTopLeft", fontSize: 11,
                                   fill: "var(--muted)" }} />
           <Area dataKey="actualArea" stroke="none" fill="url(#actualFill)"
                 isAnimationActive={false} tooltipType="none" />

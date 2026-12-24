@@ -22,7 +22,7 @@ function ThemeButton() {
 }
 import ForecastChart from "./ForecastChart.jsx";
 import { NationalStats, CityRanking, PollutantPanel, ActivityGuide } from "./Panels.jsx";
-import { catMeta, fmtTime, horizonLabel, haversineKm } from "./aqi.js";
+import { catMeta, fmtTime, agoLabel, upcoming, horizonLabel, haversineKm } from "./aqi.js";
 
 const GitHubIcon = () => (
   <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -112,7 +112,7 @@ function NowPanel({ city }) {
   const windy = (wx.wind_speed_10m ?? 0) >= 15;
   return (
     <div className="card nowcard" style={{ "--glow": meta.glow }}>
-      <h2>The air in {city.name} right now</h2>
+      <h2>The air in {city.name} at the last check</h2>
       <div className="nowrow">
         <div className="aqi-badge" style={{ background: meta.bg, "--glow": meta.glow }}>
           <div className="num">{city.now.aqi}</div>
@@ -128,7 +128,7 @@ function NowPanel({ city }) {
             ))}
           </div>
           <p className="sub">
-            Officially "{city.now.category}" · measured {fmtTime(city.now.time)}
+            Officially "{city.now.category}" · measured {fmtTime(city.now.time)}, {agoLabel(city.now.time)}
           </p>
         </div>
       </div>
@@ -138,9 +138,9 @@ function NowPanel({ city }) {
         <p>
           Three honest reasons. <b>Weather:</b>{" "}
           {raining
-            ? "it's raining there right now, and rain physically washes smoke and dust out of the sky, but "
+            ? "it was raining there at the last check, and rain physically washes smoke and dust out of the sky, but "
             : windy
-            ? "it's windy there right now, and wind blows pollution away before it builds up, but "
+            ? "it was windy there at the last check, and wind blows pollution away before it builds up, but "
             : "in the rainy season, monsoon rain and wind regularly scrub the air clean, but "}
           the notorious smog months are the cool, windless ones (December–April).{" "}
           <b>Coverage:</b> our source measures an average over a wide area (~10–40 km),
@@ -182,18 +182,21 @@ function Delta({ from, to }) {
 }
 
 function ForecastStrip({ city }) {
+  const ahead = upcoming(city);
   return (
     <div className="card">
       <h2>What happens next</h2>
+      {!ahead.length && <p className="datap">The last forecast has run out. A new one is on its way.</p>}
       <div className="fstrip">
-        {city.forecast.map((f) => {
+        {ahead.map((f) => {
           const meta = catMeta(f.category);
           return (
             <div className="fcell" key={f.horizon_h} style={{ "--fc": meta.bg }}>
               <div className="h">
-                {horizonLabel(f.horizon_h)}
+                {horizonLabel(f.left)}
                 <Delta from={city.now.pm2_5} to={f.pm2_5} />
               </div>
+              <div className="c">{fmtTime(f.time)}</div>
               <div className="v" style={{ color: meta.ink }}>{f.aqi}</div>
               <div className="word" style={{ color: meta.ink }}>{meta.word}</div>
               <div className="c">{f.pm2_5} µg/m³ of PM2.5</div>
@@ -256,7 +259,7 @@ function LiveScore({ live }) {
   const rows = live?.horizons ?? [];
   if (!rows.length) return (
     <p className="btnote">
-      <b>Live scorecard:</b> every hourly forecast is now logged, then graded once
+      <b>Live scorecard:</b> every forecast is logged, then graded once
       that hour actually arrives. Scores appear here as they come in.
     </p>
   );
@@ -412,7 +415,7 @@ export default function App() {
   if (err) return <div className="wrap"><p>Couldn't load the forecasts. Try refreshing. ({String(err)})</p></div>;
   if (!data) return <div className="wrap"><p style={{ color: "var(--muted)", padding: "40px 0" }}>Checking the air…</p></div>;
 
-  // GitHub delays scheduled runs, so a few hours old is normal; past 8h the refresh job has likely failed
+  // GitHub delays scheduled runs, so a few hours old is normal; the usual gap is about 8h, so past that say so
   const ageH = (Date.now() - Date.parse(data.generated_at)) / 36e5;
   const city = data.cities.find((c) => c.id === cityId) ?? data.cities[0];
 

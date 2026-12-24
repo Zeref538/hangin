@@ -1,7 +1,7 @@
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell, ReferenceLine,
 } from "recharts";
-import { catMeta, severity, horizonLabel } from "./aqi.js";
+import { catMeta, severity, horizonLabel, fmtTime, upcoming } from "./aqi.js";
 
 /* ---------- activity guide: concrete go / caution / skip advice ---------- */
 // thresholds are severity ranks: [max OK, max CAUTION]; above that = skip
@@ -21,13 +21,12 @@ const STATUS = {
 
 export function ActivityGuide({ city }) {
   const sev = severity(city.now.category);
-  // cleanest moment in the next 24h from our own forecast
-  const options = [{ h: 0, pm: city.now.pm2_5 },
-                   ...city.forecast.map((f) => ({ h: f.horizon_h, pm: f.pm2_5 }))];
-  const best = options.reduce((a, b) => (b.pm < a.pm ? b : a));
+  // cleanest moment still ahead in our own forecast
+  const best = upcoming(city).reduce((a, b) => (a && a.pm2_5 <= b.pm2_5 ? a : b), null);
   return (
     <div className="card">
       <h2>Can I go outside in {city.name}?</h2>
+      <p className="datap">Based on the reading from {fmtTime(city.now.time)}.</p>
       <div className="actgrid">
         {ACTIVITIES.map((a) => {
           const s = sev <= a.ok ? STATUS.ok : sev <= a.caution ? STATUS.caution : STATUS.skip;
@@ -41,11 +40,11 @@ export function ActivityGuide({ city }) {
           );
         })}
       </div>
-      <p className="btnote besttime">
-        {best.h === 0
-          ? "Bonus: the air is at its cleanest right now compared to the next 24 hours. If you're heading out, now is the time."
-          : `Bonus: of the next 24 hours, the cleanest air we predict is ${horizonLabel(best.h).toLowerCase()} (~${best.pm} µg/m³), a good window for that run or errand.`}
-      </p>
+      {best && <p className="btnote besttime">
+        {best.pm2_5 >= city.now.pm2_5
+          ? "Bonus: we don't expect the air to get cleaner than it was at the last check, so there's no reason to wait."
+          : `Bonus: the cleanest air still ahead is ${horizonLabel(best.left).toLowerCase()} (${fmtTime(best.time)}, ~${best.pm2_5} µg/m³), a good window for that run or errand.`}
+      </p>}
     </div>
   );
 }
@@ -61,19 +60,19 @@ export function NationalStats({ cities }) {
     <div className="tiles nat">
       <div className="tile">
         <div className="n">{avg.toFixed(1)}</div>
-        <div className="d">µg/m³, the average PM2.5 across all {cities.length} cities right now</div>
+        <div className="d">µg/m³, the average PM2.5 across all {cities.length} cities at the last check</div>
       </div>
       <div className="tile">
         <div className="n good">{cleanest.name}</div>
-        <div className="d">cleanest air right now ({cleanest.now.pm2_5} µg/m³)</div>
+        <div className="d">cleanest air at the last check ({cleanest.now.pm2_5} µg/m³)</div>
       </div>
       <div className="tile">
         <div className="n bad">{dirtiest.name}</div>
-        <div className="d">haziest air right now ({dirtiest.now.pm2_5} µg/m³)</div>
+        <div className="d">haziest air at the last check ({dirtiest.now.pm2_5} µg/m³)</div>
       </div>
       <div className="tile">
         <div className="n">{cleanCount}/{cities.length}</div>
-        <div className="d">cities with officially "Good" air at this hour</div>
+        <div className="d">cities with officially "Good" air at the last check</div>
       </div>
     </div>
   );
@@ -101,7 +100,7 @@ export function CityRanking({ cities, activeId, onPick }) {
   return (
     <div className="card">
       <h2>All {cities.length} cities, cleanest to haziest</h2>
-      <p className="datap">Live PM2.5 in every city we watch. Tap a bar to switch city.</p>
+      <p className="datap">PM2.5 in every city we watch, at the last check. Tap a bar to switch city.</p>
       <ResponsiveContainer width="100%" height={rows.length * 24 + 40}>
         <BarChart data={rows} layout="vertical"
                   margin={{ top: 4, right: 40, left: 8, bottom: 4 }}>
@@ -145,7 +144,7 @@ export function PollutantPanel({ city }) {
   const values = { pm2_5: city.now.pm2_5, ...(city.pollutants ?? {}) };
   return (
     <div className="card">
-      <h2>What's in {city.name}'s air right now</h2>
+      <h2>What was in {city.name}'s air at the last check</h2>
       <p className="datap">
         Each bar compares a pollutant to the <b>World Health Organization's daily
         safe guideline</b>. Under the marker line means within safe levels.
