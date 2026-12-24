@@ -45,6 +45,8 @@ def main():
     start, end = wf["test_period"].split("..")
     sm = ld("sensor_model.json")
     S = {r["horizon_h"]: r for r in sm["horizons"]}
+    L = {r["horizon_h"]: r for r in ld("lstm_delta.json")["horizons"]}
+    worse = lambda h: 100 * (L[h]["lstm_mae_mean"] / L[h]["gbm_mae_mean"] - 1)
     sm_lifts = [r["model_a_vs_best_baseline_pct"] for r in S.values()]
 
     v = {
@@ -67,6 +69,9 @@ def main():
         "sm_train": sm["train"].replace("..", " to "),
         "sm_a6": f"{S[6]['model_a_mae']:.2f}",
         "sm_best6": f"{min(S[6][k] for k in ('persist_mae', 'yday_mae', 'cams_mae')):.2f}",
+        **{f"{k}{h}": f"{L[h][col]:.2f}" for h in L
+           for k, col in (("ln", "naive_mae"), ("lg", "gbm_mae_mean"), ("ls", "lstm_mae_mean"))},
+        "lstm_worse1": f"{worse(1):.0f}", "lstm_worse24": f"{worse(24):.0f}",
         "sm_lift_min": f"{min(sm_lifts):.1f}", "sm_lift_max": f"{max(sm_lifts):.1f}",
     }
 
@@ -79,6 +84,7 @@ def main():
     assert att["ship"] is None and 0 < pct("a12") < 2, "attempt outcome changed"
     assert gt["correlation_daily"] > gt["correlation_hourly"], "sensor check story changed"
     assert abs(gt["cams_mae_vs_ground"] - gt["naive24_mae_vs_ground"]) < 0.5, "'about as much' no longer true"
+    assert all(r["gbm_mae_mean"] < r["lstm_mae_mean"] < r["naive_mae"] for r in L.values()), "LSTM story changed"
     assert min(sm_lifts) > 0, "sensor-trained model no longer beats every simple guess"
     assert any(m["lift_pct"] < 0 for m in le["by_month"] if m["horizon_h"] == 1), "no losing month"
 
