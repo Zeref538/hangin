@@ -72,3 +72,38 @@ export const haversineKm = (a, b) => {
     Math.cos(a.lat * d) * Math.cos(b.lat * d) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(s));
 };
+
+// EPA 2024 PM2.5 table, the same rows as AQI_BP in ml/common.py: [pm low, pm high, score low, score high]
+const AQI_BP = [
+  [0, 9, 0, 50], [9.1, 35.4, 51, 100], [35.5, 55.4, 101, 150],
+  [55.5, 125.4, 151, 200], [125.5, 225.4, 201, 300], [225.5, 325.4, 301, 500],
+];
+// The history in forecasts.json carries PM2.5 only, so past hours get their score here.
+// It can be 1 point off: the file rounds PM2.5 to 0.1 and Python scored the unrounded number.
+export const pmToAqi = (pm) => {
+  const i = AQI_BP.findIndex(([, hi]) => pm <= hi);
+  if (i < 0) return { aqi: 500, category: CAT_ORDER[5] };
+  const [lo, hi, a, b] = AQI_BP[i];
+  return { aqi: Math.round((b - a) / (hi - lo) * (pm - lo) + a), category: CAT_ORDER[i] };
+};
+
+// Every hour we can stand behind, in order: 48 measured, then the 4 predicted.
+// h = hours from the last reading. Nothing is filled in between predictions.
+export const timeline = (city) => [
+  ...city.history.filter((p) => p.pm2_5 != null).map((p) => ({
+    ...p, ...(p.time === city.now.time ? city.now : pmToAqi(p.pm2_5)), kind: "measured",
+    h: (Date.parse(`${p.time}Z`) - Date.parse(`${city.now.time}Z`)) / 36e5,
+  })),
+  ...city.forecast.map((f) => ({
+    ...f, kind: "predicted", h: f.horizon_h, time: addHours(city.now.time, f.horizon_h),
+  })),
+];
+
+// The score line shows its six bands at equal width, so the marker moves band by band.
+const SCORE_STOPS = [0, 50, 100, 150, 200, 300, 500];
+export const scorePct = (aqi) => {
+  const a = Math.min(Math.max(aqi, 0), 500);
+  const i = Math.max(1, SCORE_STOPS.findIndex((s) => a <= s));
+  const [lo, hi] = [SCORE_STOPS[i - 1], SCORE_STOPS[i]];
+  return ((i - 1 + (a - lo) / (hi - lo)) / 6) * 100;
+};
