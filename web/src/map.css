@@ -1,0 +1,171 @@
+/* The map and its city buttons, kept exactly as they were before the 2026-12 redesign.
+   The old tokens live here so the rest of the page can change without touching them. */
+.mapsection {
+  --tint-rgb: 255, 255, 255; --bg-rgb: 11, 15, 20; --sel-rgb: 77, 163, 255; --link: #4da3ff;
+  --surface-solid: #121922; --border: rgba(var(--tint-rgb), 0.08); --border-strong: rgba(var(--tint-rgb), 0.15);
+  --ink: #f2f5f8; --ink-2: #b7c2cc; --muted: #7d8894; --marker-line: rgba(var(--tint-rgb), 0.85);
+  --font-body: "Inter", system-ui, sans-serif;
+  font: 400 15px/1.55 var(--font-body); color: var(--ink);
+}
+:root[data-theme="light"] .mapsection {
+  --tint-rgb: 28, 25, 23; --bg-rgb: 245, 245, 244; --sel-rgb: 109, 40, 217; --link: #6d28d9;
+  --surface-solid: #ffffff; --border: #e7e5e4; --border-strong: #d6d3d1;
+  --ink: #1c1917; --ink-2: #44403c; --muted: #57534e; --marker-line: #1c1917;
+}
+
+/* ---------- map + city picker ---------- */
+.mapbox {
+  position: relative;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border-strong);
+  height: 330px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+.mapbox.big { height: 520px; }
+@media (max-width: 700px) { .mapbox.big { height: 380px; } }
+
+/* full-bleed map section */
+.mapsection { position: relative; width: 100%; }
+.mapbox.full {
+  height: min(78vh, 820px); border-radius: 0; border-left: none; border-right: none;
+}
+@media (max-width: 700px) { .mapbox.full { height: 65vh; } }
+.mapcontrols {
+  position: absolute; z-index: 1100; left: 0; right: 0; bottom: 16px;
+  display: flex; justify-content: center; pointer-events: none; padding: 0 16px;
+}
+.mapcontrols .citylist.row {
+  pointer-events: auto; margin-top: 0; max-width: 1080px; width: 100%;
+  background: rgba(var(--bg-rgb), 0.82); backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong); border-radius: 16px;
+  padding: 10px; box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
+}
+.mapcontrols .citymenu { top: auto; bottom: calc(100% + 6px); }
+@media (max-width: 700px) {
+  .mapcontrols { position: static; padding: 12px 16px 0; }
+  .mapcontrols .citylist.row { background: var(--surface-solid); box-shadow: none; }
+  .mapcontrols .citymenu { top: calc(100% + 6px); bottom: auto; }
+}
+
+.maplegend {
+  position: absolute; z-index: 1000; right: 12px; top: 12px;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(var(--bg-rgb), 0.82); backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong); border-radius: 10px;
+  padding: 8px 12px; font-size: 11.5px; color: var(--ink-2);
+}
+.maplegend .cap { font-weight: 650; color: var(--ink); }
+.maplegend .ramp {
+  width: 96px; height: 10px; border-radius: 5px; display: inline-block;
+  background: linear-gradient(90deg, #a3dea5, #2ea05a, #becd46, #f5d442, #f5a35c, #e66767);
+}
+.maplegend .ends { font-size: 11px; }
+.leaflet-container { height: 100%; width: 100%; background: #0b0f14; font: inherit; }
+.leaflet-control-attribution {
+  background: rgba(var(--bg-rgb), 0.75) !important;
+  color: var(--muted) !important; font-size: 9.5px !important;
+}
+.leaflet-control-attribution a { color: var(--ink-2) !important; }
+.leaflet-bar a { background: var(--surface-solid) !important; color: var(--ink) !important; border-color: var(--border) !important; }
+
+.citymarker {
+  display: grid; place-items: center;
+  width: 100%; height: 100%; border-radius: 50%;
+  font: 700 10.5px/1 var(--font-body); color: #0b0f14;
+  border: 2px solid #ffffffe6;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.3), 0 0 18px 3px var(--mk, rgba(77,163,255,.5));
+  background: var(--mk, #4da3ff);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+.citymarker:hover { transform: scale(1.12); }
+.citymarker.active { outline: 3px solid #ffffff66; outline-offset: 2px; }
+.citymarker.mini {
+  border-width: 1.5px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3), 0 0 10px 1px var(--mk, rgba(77,163,255,.5));
+}
+
+.citylist { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.citylist.row { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.citylist.row button {
+  flex: 1 1 180px; justify-content: space-between;
+  border: 1px solid var(--border);
+  background: rgba(var(--tint-rgb), 0.02);
+}
+.citylist.row button.active {
+  background: linear-gradient(90deg, rgba(var(--sel-rgb), 0.16), rgba(var(--sel-rgb), 0.05));
+  border-color: rgba(var(--sel-rgb), 0.45);
+}
+/* searchable city picker */
+.citysearch { position: relative; flex: 1 1 220px; }
+.citysearch .mag {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); pointer-events: none;
+}
+.citysearch input {
+  width: 100%; min-height: 46px;
+  font: inherit; font-size: 14.5px; color: var(--ink);
+  padding: 11px 13px 11px 36px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface-solid);
+}
+.citysearch input::placeholder { color: var(--muted); }
+.citysearch input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.citymenu {
+  position: absolute; z-index: 1300; top: calc(100% + 6px); left: 0; right: 0;
+  max-height: 280px; overflow-y: auto;
+  background: var(--surface-solid); border: 1px solid var(--border-strong);
+  border-radius: 12px; padding: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.citymenu button {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  width: 100%; font: inherit; font-size: 14px; text-align: left;
+  padding: 9px 11px; min-height: 42px;
+  border-radius: 9px; border: none; background: transparent;
+  color: var(--ink); cursor: pointer;
+}
+.citymenu button:hover { background: rgba(var(--tint-rgb), 0.06); }
+.citymenu button.active { background: rgba(var(--sel-rgb), 0.12); font-weight: 600; }
+.citymenu button.hi { background: rgba(var(--tint-rgb), 0.08); }
+.citymenu .empty { padding: 12px; font-size: 13px; color: var(--muted); }
+
+/* locate button + user marker */
+.locbtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: inherit; font-size: 13.5px; font-weight: 600;
+  padding: 11px 14px; min-height: 46px; border-radius: 12px;
+  border: 1px solid rgba(var(--sel-rgb), 0.45);
+  background: rgba(var(--sel-rgb), 0.12); color: var(--ink); cursor: pointer;
+  transition: background 160ms ease;
+  flex: 0 0 auto;
+}
+.locbtn:hover { background: rgba(var(--sel-rgb), 0.2); }
+.locbtn:disabled { opacity: 0.6; cursor: wait; }
+.locbtn svg { color: var(--link); }
+.youmarker {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  font: 700 10.5px/1 var(--font-body); color: #0b0f14;
+  background: #fff; border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(var(--sel-rgb), 0.65), 0 0 16px rgba(var(--sel-rgb), 0.8);
+}
+
+.citylist button {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font: inherit; font-size: 14.5px; text-align: left;
+  padding: 11px 13px; min-height: 46px;
+  border-radius: 12px; border: 1px solid transparent;
+  background: transparent; color: var(--ink); cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+.citylist button:hover { background: rgba(var(--tint-rgb), 0.05); }
+.citylist button:active { transform: scale(0.985); }
+.citylist button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.citylist button.active {
+  background: linear-gradient(90deg, rgba(var(--sel-rgb), 0.14), rgba(var(--sel-rgb), 0.05));
+  border-color: rgba(var(--sel-rgb), 0.4);
+  font-weight: 600;
+}
+.pill {
+  padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  color: #0b0f14; letter-spacing: 0.01em;
+}

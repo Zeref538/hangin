@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import CityMap from "./CityMap.jsx";
+import Air from "./Air.jsx";
+import { CityRanking, Pollutants } from "./Panels.jsx";
+import { Learned, Trust } from "./Trust.jsx";
+import { catMeta, fmtTime, haversineKm } from "./aqi.js";
 
 function ThemeButton() {
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
@@ -20,9 +24,6 @@ function ThemeButton() {
     </button>
   );
 }
-import ForecastChart from "./ForecastChart.jsx";
-import { NationalStats, CityRanking, PollutantPanel, ActivityGuide } from "./Panels.jsx";
-import { catMeta, fmtTime, agoLabel, upcoming, horizonLabel, haversineKm } from "./aqi.js";
 
 const GitHubIcon = () => (
   <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -97,285 +98,18 @@ function CitySearch({ cities, activeId, onPick }) {
   );
 }
 
-/* ---------- now panel with weather context ---------- */
-const WX_CHIPS = [
-  { key: "temperature_2m", label: (v) => `${v}°C` },
-  { key: "relative_humidity_2m", label: (v) => `${v}% humidity` },
-  { key: "wind_speed_10m", label: (v) => `wind ${v} km/h` },
-  { key: "precipitation", label: (v) => v > 0 ? `${v} mm rain` : "no rain" },
-];
-
-function NowPanel({ city }) {
-  const meta = catMeta(city.now.category);
-  const wx = city.weather ?? {};
-  const raining = (wx.precipitation ?? 0) > 0;
-  const windy = (wx.wind_speed_10m ?? 0) >= 15;
+/* ---------- the country in one sentence ---------- */
+function Summary({ cities, onPick }) {
+  const sorted = [...cities].sort((a, b) => a.now.pm2_5 - b.now.pm2_5);
+  const avg = sorted.reduce((sum, c) => sum + c.now.pm2_5, 0) / sorted.length;
+  const clean = sorted.filter((c) => c.now.category === "Good").length;
+  const city = (c) => <button className="inline" onClick={() => onPick(c.id)}>{c.name}</button>;
   return (
-    <div className="card nowcard" style={{ "--glow": meta.glow }}>
-      <h2>The air in {city.name} at the last check</h2>
-      <div className="nowrow">
-        <div className="aqi-badge" style={{ background: meta.bg, "--glow": meta.glow }}>
-          <div className="num">{city.now.aqi}</div>
-          <div className="lbl">Air score</div>
-        </div>
-        <div className="nowmeta">
-          <p className="cat" style={{ color: meta.ink }}>{meta.word}</p>
-          <p className="advice">{meta.plain}</p>
-          <p className="sub">General guidance based on US EPA air-quality bands, not medical advice. If you have a health condition, follow your doctor.</p>
-          <div className="wxchips">
-            {WX_CHIPS.filter((c) => wx[c.key] != null).map((c) => (
-              <span className="chip" key={c.key}>{c.label(wx[c.key])}</span>
-            ))}
-          </div>
-          <p className="sub">
-            Officially "{city.now.category}" · measured {fmtTime(city.now.time)}, {agoLabel(city.now.time)}
-          </p>
-        </div>
-      </div>
-      <AqiScale aqi={city.now.aqi} />
-      <details className="whynote">
-        <summary>Wait, why does it look cleaner than it feels outside?</summary>
-        <p>
-          Three honest reasons. <b>Weather:</b>{" "}
-          {raining
-            ? "it was raining there at the last check, and rain physically washes smoke and dust out of the sky, but "
-            : windy
-            ? "it was windy there at the last check, and wind blows pollution away before it builds up, but "
-            : "in the rainy season, monsoon rain and wind regularly scrub the air clean, but "}
-          the notorious smog months are the cool, windless ones (December–April).{" "}
-          <b>Coverage:</b> our source measures an average over a wide area (~10–40 km),
-          so a jeepney-choked road can be much worse than the city's average.{" "}
-          <b>What we track:</b> this score follows fine particles (PM2.5). A lot of
-          what makes traffic air <i>feel</i> awful (fumes, gases, smell) is other
-          pollutants, which you can see in the "What's in the air" section below.
-        </p>
-      </details>
-    </div>
-  );
-}
-
-function AqiScale({ aqi }) {
-  const pct = Math.min(aqi, 500) / 500 * 100;
-  return (
-    <div className="scale">
-      <div className="bar" />
-      <div className="marker" style={{ left: `${pct}%` }} />
-      <div className="ticks">
-        <span>0</span><span>50</span><span>100</span><span>150</span>
-        <span>200</span><span>300</span><span>500</span>
-      </div>
-      <p className="cap">
-        <b>What's this score?</b> It's the US air-quality index. It tracks the tiny
-        smoke and dust particles (PM2.5) that get deep into your lungs.
-        <b> Under 50 is clean air</b>; the further right, the worse it gets.
-      </p>
-    </div>
-  );
-}
-
-function Delta({ from, to }) {
-  const d = to - from;
-  if (Math.abs(d) < 0.5) return <span className="delta flat">→ steady</span>;
-  return d > 0
-    ? <span className="delta up">▲ worse</span>
-    : <span className="delta down">▼ better</span>;
-}
-
-function ForecastStrip({ city }) {
-  const ahead = upcoming(city);
-  return (
-    <div className="card">
-      <h2>What happens next</h2>
-      {!ahead.length && <p className="datap">The last forecast has run out. A new one is on its way.</p>}
-      <div className="fstrip">
-        {ahead.map((f) => {
-          const meta = catMeta(f.category);
-          return (
-            <div className="fcell" key={f.horizon_h} style={{ "--fc": meta.bg }}>
-              <div className="h">
-                {horizonLabel(f.left)}
-                <Delta from={city.now.pm2_5} to={f.pm2_5} />
-              </div>
-              <div className="c">{fmtTime(f.time)}</div>
-              <div className="v" style={{ color: meta.ink }}>{f.aqi}</div>
-              <div className="word" style={{ color: meta.ink }}>{meta.word}</div>
-              <div className="c">{f.pm2_5} µg/m³ of PM2.5</div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function DataPanel({ backtest, model }) {
-  const totalRows = model.n_rows?.toLocaleString() ?? "–";
-  return (
-    <div className="card">
-      <h2>What the model learned from</h2>
-      <div className="tiles">
-        <div className="tile">
-          <div className="n">{totalRows}</div>
-          <div className="d">hourly air snapshots, {model.data_start?.slice(0, 4)} to now</div>
-        </div>
-        <div className="tile">
-          <div className="n">5</div>
-          <div className="d">metros learned together, so patterns in one help the others</div>
-        </div>
-        <div className="tile">
-          <div className="n">{backtest.features?.length ?? 33}</div>
-          <div className="d">signals behind every prediction</div>
-        </div>
-        <div className="tile">
-          <div className="n">4</div>
-          <div className="d">horizons (1h, 6h, 12h, 24h), each with its own model plus a likely-range pair</div>
-        </div>
-      </div>
-      <p className="datap">
-        The model trained on <b>hour-by-hour history since mid-2022</b> (when Open-Meteo's
-        air archive begins) for Manila,
-        Quezon City, Cebu, Davao and Baguio, pulled from{" "}
-        <a href="https://open-meteo.com/" style={{ color: "var(--actual)" }}>Open-Meteo</a>'s
-        free public archives. The air readings come from CAMS, the European Copernicus
-        atmosphere model, not from street-level sensors. It's retrained every month
-        (latest data used: {model.trained_through}).
-      </p>
-      <p className="datap">
-        For every prediction it weighs <b>{backtest.features?.length ?? 33} signals</b>:
-        the pollution in the air right now (PM2.5, PM10, ozone, and other gases), the
-        weather (wind direction and speed, rain, humidity, temperature, air pressure,
-        and how well the atmosphere can flush pollution away), the rhythm of the clock
-        and calendar (rush hours, weekends, seasons, even New Year fireworks), and how
-        the air has been trending over the past two days in that specific city.
-      </p>
-    </div>
-  );
-}
-
-// slope of the EPA "Good" band (0-9 ug/m3 -> 0-50 points, 2024 table)
-const toPoints = (ug) => Math.round(ug * (50 / 9));
-
-function LiveScore({ live }) {
-  const rows = live?.horizons ?? [];
-  if (!rows.length) return (
-    <p className="btnote">
-      <b>Live scorecard:</b> every forecast is logged, then graded once
-      that hour actually arrives. Scores appear here as they come in.
+    <p>
+      <b>{clean} of {cities.length} Philippine cities</b> had clean air at the last check.
+      Cleanest: {city(sorted[0])} ({sorted[0].now.pm2_5}). Haziest: {city(sorted.at(-1))} ({sorted.at(-1).now.pm2_5}).
+      The average was {avg.toFixed(1)} µg/m³ of fine dust.
     </p>
-  );
-  return (
-    <>
-      <h3 className="subh">Live scorecard: forecasts graded after the fact</h3>
-      <table className="bt">
-        <thead>
-          <tr><th>Ahead</th><th>Our miss</th>
-              <th>"Stays the same" miss</th><th>Inside our band</th><th>Graded</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((h) => (
-            <tr key={h.horizon_h}>
-              <td>+{h.horizon_h}h</td>
-              <td>{h.model_mae.toFixed(2)}</td>
-              <td>{h.naive_mae.toFixed(2)}</td>
-              <td>{h.band_coverage_pct}%</td>
-              <td>{h.n}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="btnote">
-        Average miss in µg/m³ (lower is better) since {fmtTime(live.since)}, 5 main
-        cities. Small counts early on are noisy, so give it a few weeks. We don't show
-        a column for Open-Meteo's own forecast: the "real" values here come from the
-        same CAMS model behind that forecast, so it would be graded against itself.
-      </p>
-    </>
-  );
-}
-
-function TrustPanel({ data }) {
-  const [expert, setExpert] = useState(false);
-  const wf = data.walkforward;
-  const band = Object.fromEntries(data.intervals.horizons.map((h) => [h.horizon_h, h]));
-  const h1 = wf.horizons.find((h) => h.horizon_h === 1);
-  const h12 = wf.horizons.find((h) => h.horizon_h === 12);
-  const covs = data.intervals.horizons.map((h) => h.coverage_pct);
-  const [from, to] = wf.test_period.split("..");
-  return (
-    <div className="card trust">
-      <h2>
-        Can you trust these predictions?
-        <span className="mode" role="tablist" aria-label="Explanation level">
-          <button role="tab" aria-selected={!expert}
-                  className={expert ? "" : "on"} onClick={() => setExpert(false)}>
-            Simple
-          </button>
-          <button role="tab" aria-selected={expert}
-                  className={expert ? "on" : ""} onClick={() => setExpert(true)}>
-            Expert
-          </button>
-        </span>
-      </h2>
-
-      {!expert ? (
-        <>
-          <p className="big">
-            We hid a whole year of air ({from} to {to}, every season) from the model,
-            then made it forecast that year and checked its answers. Half a day ahead,
-            it was off by about <b>{toPoints(h12.retrained_mae_mean)} points out of 500</b> on
-            the air score, and <b>{h12.retrained_lift_pct}% closer</b> than just assuming
-            "the air will stay like it is now".
-          </p>
-          <p className="big">
-            The shaded band on the chart is the range we're 80% sure about. On that
-            hidden year, reality landed inside it <b>{Math.min(...covs)}–{Math.max(...covs)}%</b> of
-            the time, so the band means what it says.
-          </p>
-          <p className="big">
-            We retrain every month. We learned the hard way: a model trained once on
-            2022–2024 had lost almost all of its 1-hour edge by 2026 ({h1.shipped_lift_pct}%
-            better than the simple guess, vs {h1.retrained_lift_pct}% after retraining).
-          </p>
-        </>
-      ) : (
-        <>
-          <p className="big">
-            Walk-forward test: same hyperparameters, trained on all hours before {from},
-            tested on the full year after (purged so no target crosses the split),
-            3 seeds. "2024 model" = the original model, never retrained.
-          </p>
-          <table className="bt">
-            <thead>
-              <tr>
-                <th>Horizon</th><th>Retrained MAE (± seeds)</th><th>2024 model MAE</th>
-                <th>Persistence MAE</th><th>Lift</th><th>80% band hit</th>
-              </tr>
-            </thead>
-            <tbody>
-              {wf.horizons.map((h) => (
-                <tr key={h.horizon_h}>
-                  <td>+{h.horizon_h}h</td>
-                  <td>{h.retrained_mae_mean.toFixed(2)} ± {h.retrained_mae_std.toFixed(3)}</td>
-                  <td>{h.shipped_mae.toFixed(2)}</td>
-                  <td>{h.naive_mae.toFixed(2)}</td>
-                  <td className="lift">+{h.retrained_lift_pct}%</td>
-                  <td>{band[h.horizon_h]?.coverage_pct}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="btnote">
-            Band = 10th/90th-percentile HistGradientBoosting models, widened by a
-            conformal margin fitted on the 90 days before the test year. Live model
-            trained through {data.model.trained_through}; retrained monthly, shipped
-            only if it beats the current model on the latest 30 days. Metrics are
-            for the 5 training metros; the other cities use the same pooled model
-            without city-specific verification.
-          </p>
-        </>
-      )}
-      <LiveScore live={data.live} />
-    </div>
   );
 }
 
@@ -403,54 +137,49 @@ export default function App() {
       { timeout: 10000 });
   };
 
-  useEffect(() => {
+  const load = () => {
+    setErr(null);
     fetch("/forecasts.json")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
       .then(setData)
       .catch((e) => setErr(e));
-  }, []);
+  };
+  useEffect(load, []);
 
   const pick = (id) => { setCityId(id); setFollowMap(true); };
-
-  if (err) return <div className="wrap"><p>Couldn't load the forecasts. Try refreshing. ({String(err)})</p></div>;
-  if (!data) return <div className="wrap"><p style={{ color: "var(--muted)", padding: "40px 0" }}>Checking the air…</p></div>;
+  const pickAndShow = (id) => { pick(id); document.getElementById("air").scrollIntoView(); };
 
   // GitHub delays scheduled runs, so a few hours old is normal; the usual gap is about 8h, so past that say so
-  const ageH = (Date.now() - Date.parse(data.generated_at)) / 36e5;
-  const city = data.cities.find((c) => c.id === cityId) ?? data.cities[0];
+  const ageH = data ? (Date.now() - Date.parse(data.generated_at)) / 36e5 : 0;
+  const city = data && (data.cities.find((c) => c.id === cityId) ?? data.cities[0]);
 
   return (
     <>
-      <nav className="top">
-        <div className="inner">
-          <a className="brand" href="/">
-            <img className="logoimg" src="/hangin-logo.png" alt="" />
-            Hangin<span>'</span>
-          </a>
-          <div className="spacer" />
-          <span className="stamp">Last checked: {fmtTime(data.generated_at)} PHT{ageH > 8 && <b style={{ color: "var(--warn)" }}> · {Math.round(ageH)}h old, may be out of date</b>}</span>
-          <ThemeButton />
-          <a className="gh" href="https://github.com/Zeref538/hangin"><GitHubIcon /> Source</a>
-        </div>
+      <a className="skip" href="#air">Skip the map</a>
+      <nav className="top" aria-label="Site">
+        <a className="brand" href="/"><img src="/hangin-logo.png" alt="" width="28" height="28" />Hangin'</a>
+        {data && <p className="stamp">Last checked {fmtTime(data.generated_at)}, Manila time
+          {ageH > 8 && <b>{Math.round(ageH)}h old, may be out of date</b>}</p>}
+        <a href="/case-study.html">Case study</a>
+        <a href="https://github.com/Zeref538/hangin" aria-label="Source on GitHub"><GitHubIcon /> <span>Source</span></a>
+        <ThemeButton />
       </nav>
 
-      <div className="wrap">
-        <header className="hero">
-          <h1>How's the air <span className="grad">hangin'</span>?</h1>
-          <p className="tagline">
-            <em>Hangin</em> is Tagalog for wind. We watch the air in {data.cities.length}{" "}
-            Philippine cities and predict where it's heading over the next 24 hours,
-            in words anyone can understand, with the receipts to back it up.
+      <header className="hero">
+        <h1><span>How's the air</span> <span>hangin'?</span></h1>
+        <div>
+          <p>
+            <i lang="tl">Hangin</i> is Tagalog for wind. We watch the air over the Philippines and
+            predict where it's heading over the next 24 hours, in words anyone can understand.
           </p>
-          <div className="chips">
-            <span className="chip"><b>{data.cities.length}</b> PH cities</span>
-            <span className="chip">predicts <b>24h</b> ahead</span>
-            <span className="chip">data since <b>2022</b>, retrained monthly</span>
-            <span className="chip">free & open source</span>
-          </div>
-        </header>
-      </div>
+          {data ? <Summary cities={data.cities} onPick={pickAndShow} />
+            : err ? <p role="alert">Couldn't load the forecasts ({err.message}). <button className="inline" onClick={load}>Try again</button></p>
+            : <p role="status">Checking the air…</p>}
+        </div>
+      </header>
 
+      {!data && <section className="mapsection" aria-hidden="true"><div className="mapbox full" /></section>}
+      {data && <main>
       {/* full-bleed live map */}
       <section className="mapsection" aria-label="Live air quality map">
         <CityMap cities={data.cities} grid={data.grid ?? []} activeId={city.id}
@@ -488,33 +217,24 @@ export default function App() {
         </div>
       </section>
 
-      <div className="wrap">
-        <div className="stack" style={{ marginTop: 18 }}>
-          <NationalStats cities={data.cities} />
-          <NowPanel city={city} />
-          <ActivityGuide city={city} />
-          <div className="card">
-            <h2>The last 2 days, and the next 24 hours</h2>
-            <ForecastChart city={city} />
-          </div>
-          <ForecastStrip city={city} />
-          <div className="duo">
-            <PollutantPanel city={city} />
-            <CityRanking cities={data.cities} activeId={city.id} onPick={pick} />
-          </div>
-          <DataPanel backtest={data.backtest} model={data.model} />
-          <TrustPanel data={data} />
-        </div>
+      <Air city={city} cities={data.cities} onPick={pick} />
+        <Pollutants city={city} />
+        <CityRanking cities={data.cities} activeId={city.id} onPick={pickAndShow} />
+        <Trust data={data} />
+        <Learned backtest={data.backtest} model={data.model} />
+      </main>}
 
-        <footer className="site">
-          Air & weather data from <a href="https://open-meteo.com/">Open-Meteo</a> ·
-          Predictions from our own machine-learning model (scikit-learn) ·
-          Health levels follow the US EPA air-quality index ·
-          A portfolio project by <a href="https://github.com/Zeref538/hangin">John Andrei Martinez</a>.{" "}
-          <a href="/case-study.html">Read the case study</a>.
-          Forecasts are estimates, not official government readings.
-        </footer>
-      </div>
+      <footer className="site">
+        <p>Forecasts are estimates, not official government readings.</p>
+        <p>
+          Air and weather data from <a href="https://open-meteo.com/">Open-Meteo</a>. Predictions from
+          our own machine-learning model (scikit-learn). Health levels follow the US EPA air-quality index.
+        </p>
+        <p>
+          Free and open source. A portfolio project by <a href="https://github.com/Zeref538/hangin">John
+          Andrei Martinez</a>. <a href="/case-study.html">Read the case study</a>.
+        </p>
+      </footer>
     </>
   );
 }
