@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:30:01Z",
+ "generated_at": "2026-12-25T20:48:57Z",
  "cities": [
   {
    "id": "manila",
@@ -2602,7 +2602,7 @@
     "nitrogen_dioxide": 11.0,
     "ozone": 13.0,
     "sulphur_dioxide": 2.0,
-    "carbon_monoxide": 211.0
+    "carbon_monoxide": 219.0
    },
    "weather": {
     "temperature_2m": 25.4,
@@ -2823,7 +2823,7 @@
     },
     {
      "horizon_h": 6,
-     "pm2_5": 6.0,
+     "pm2_5": 6.1,
      "low": 3.0,
      "high": 9.4,
      "aqi": 34,
@@ -2842,7 +2842,7 @@
     {
      "horizon_h": 24,
      "pm2_5": 11.0,
-     "low": 4.2,
+     "low": 4.3,
      "high": 18.7,
      "aqi": 55,
      "category": "Moderate",
@@ -2861,7 +2861,7 @@
     "nitrogen_dioxide": 27.6,
     "ozone": 36.0,
     "sulphur_dioxide": 10.0,
-    "carbon_monoxide": 377.0
+    "carbon_monoxide": 384.0
    },
    "weather": {
     "temperature_2m": 26.4,
@@ -3100,8 +3100,8 @@
     },
     {
      "horizon_h": 24,
-     "pm2_5": 26.8,
-     "low": 11.3,
+     "pm2_5": 26.9,
+     "low": 11.4,
      "high": 53.1,
      "aqi": 84,
      "category": "Moderate",
@@ -3120,7 +3120,7 @@
     "nitrogen_dioxide": 3.3,
     "ozone": 36.0,
     "sulphur_dioxide": 1.8,
-    "carbon_monoxide": 143.0
+    "carbon_monoxide": 141.0
    },
    "weather": {
     "temperature_2m": 25.9,
@@ -3379,7 +3379,7 @@
     "nitrogen_dioxide": 14.5,
     "ozone": 37.0,
     "sulphur_dioxide": 3.1,
-    "carbon_monoxide": 149.0
+    "carbon_monoxide": 142.0
    },
    "weather": {
     "temperature_2m": 26.7,
@@ -3601,7 +3601,7 @@
     {
      "horizon_h": 6,
      "pm2_5": 8.5,
-     "low": 4.9,
+     "low": 4.8,
      "high": 12.5,
      "aqi": 47,
      "category": "Good",
@@ -3638,7 +3638,7 @@
     "nitrogen_dioxide": 7.5,
     "ozone": 31.0,
     "sulphur_dioxide": 2.7,
-    "carbon_monoxide": 230.0
+    "carbon_monoxide": 176.0
    },
    "weather": {
     "temperature_2m": 24.8,
@@ -3853,7 +3853,7 @@
      "pm2_5": 5.5,
      "low": 4.9,
      "high": 5.9,
-     "aqi": 31,
+     "aqi": 30,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
@@ -3868,7 +3868,7 @@
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.6,
+     "pm2_5": 5.5,
      "low": 3.1,
      "high": 8.3,
      "aqi": 31,
@@ -3877,10 +3877,10 @@
     },
     {
      "horizon_h": 24,
-     "pm2_5": 10.2,
-     "low": 3.0,
-     "high": 14.5,
-     "aqi": 53,
+     "pm2_5": 9.7,
+     "low": 2.9,
+     "high": 14.0,
+     "aqi": 52,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     }
@@ -3897,7 +3897,7 @@
     "nitrogen_dioxide": 3.8,
     "ozone": 33.0,
     "sulphur_dioxide": 1.5,
-    "carbon_monoxide": 147.0
+    "carbon_monoxide": 156.0
    },
    "weather": {
     "temperature_2m": 25.0,
@@ -4156,7 +4156,7 @@
     "nitrogen_dioxide": 1.7,
     "ozone": 71.0,
     "sulphur_dioxide": 0.6,
-    "carbon_monoxide": 135.0
+    "carbon_monoxide": 146.0
    },
    "weather": {
     "temperature_2m": 24.7,
@@ -4397,7 +4397,7 @@
      "horizon_h": 24,
      "pm2_5": 6.1,
      "low": 2.5,
-     "high": 9.7,
+     "high": 9.8,
      "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -4415,7 +4415,7 @@
     "nitrogen_dioxide": 5.5,
     "ozone": 23.0,
     "sulphur_dioxide": 1.0,
-    "carbon_monoxide": 134.0
+    "carbon_monoxide": 138.0
    },
    "weather": {
     "temperature_2m": 24.6,
@@ -4646,7 +4646,7 @@
     {
      "horizon_h": 12,
      "pm2_5": 6.4,
-     "low": 3.4,
+     "low": 3.3,
      "high": 9.4,
      "aqi": 36,
      "category": "Good",
@@ -4656,7 +4656,7 @@
      "horizon_h": 24,
      "pm2_5": 6.2,
      "low": 2.5,
-     "high": 8.8,
+     "high": 8.6,
      "aqi": 35,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -4674,7 +4674,7 @@
     "nitrogen_dioxide": 3.0,
     "ozone": 38.0,
     "sulphur_dioxide": 1.5,
-    "carbon_monoxide": 126.0
+    "carbon_monoxide": 125.0
    },
    "weather": {
     "temperature_2m": 24.5,
@@ -4933,7 +4933,7 @@
     "nitrogen_dioxide": 4.2,
     "ozone": 32.0,
     "sulphur_dioxide": 1.2,
-    "carbon_monoxide": 159.0
+    "carbon_monoxide": 183.0
    },
    "weather": {
     "temperature_2m": 24.3,
@@ -5165,14 +5165,14 @@
      "horizon_h": 12,
      "pm2_5": 6.9,
      "low": 4.0,
-     "high": 10.3,
+     "high": 10.5,
      "aqi": 39,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 7.0,
+     "pm2_5": 7.1,
      "low": 3.2,
      "high": 10.6,
      "aqi": 39,
@@ -5192,7 +5192,7 @@
     "nitrogen_dioxide": 22.7,
     "ozone": 10.0,
     "sulphur_dioxide": 8.2,
-    "carbon_monoxide": 262.0
+    "carbon_monoxide": 330.0
    },
    "weather": {
     "temperature_2m": 24.1,
@@ -5413,10 +5413,10 @@
     },
     {
      "horizon_h": 6,
-     "pm2_5": 9.4,
+     "pm2_5": 9.3,
      "low": 6.9,
-     "high": 16.4,
-     "aqi": 52,
+     "high": 16.5,
+     "aqi": 51,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
@@ -5425,7 +5425,7 @@
      "pm2_5": 12.6,
      "low": 6.2,
      "high": 20.7,
-     "aqi": 57,
+     "aqi": 58,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
@@ -5451,7 +5451,7 @@
     "nitrogen_dioxide": 0.7,
     "ozone": 67.0,
     "sulphur_dioxide": 3.4,
-    "carbon_monoxide": 132.0
+    "carbon_monoxide": 125.0
    },
    "weather": {
     "temperature_2m": 25.6,
@@ -5673,7 +5673,7 @@
     {
      "horizon_h": 6,
      "pm2_5": 6.3,
-     "low": 3.7,
+     "low": 3.6,
      "high": 7.4,
      "aqi": 35,
      "category": "Good",
@@ -5692,7 +5692,7 @@
      "horizon_h": 24,
      "pm2_5": 4.7,
      "low": 1.4,
-     "high": 7.6,
+     "high": 7.5,
      "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -5710,7 +5710,7 @@
     "nitrogen_dioxide": 1.4,
     "ozone": 49.0,
     "sulphur_dioxide": 0.8,
-    "carbon_monoxide": 131.0
+    "carbon_monoxide": 128.0
    },
    "weather": {
     "temperature_2m": 25.8,
@@ -5951,7 +5951,7 @@
      "horizon_h": 24,
      "pm2_5": 4.8,
      "low": 1.9,
-     "high": 7.9,
+     "high": 8.2,
      "aqi": 27,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -6228,7 +6228,7 @@
     "nitrogen_dioxide": 1.2,
     "ozone": 45.0,
     "sulphur_dioxide": 0.6,
-    "carbon_monoxide": 194.0
+    "carbon_monoxide": 196.0
    },
    "weather": {
     "temperature_2m": 23.1,
@@ -6487,7 +6487,7 @@
     "nitrogen_dioxide": 2.2,
     "ozone": 36.0,
     "sulphur_dioxide": 0.7,
-    "carbon_monoxide": 142.0
+    "carbon_monoxide": 147.0
    },
    "weather": {
     "temperature_2m": 25.3,
@@ -6746,7 +6746,7 @@
     "nitrogen_dioxide": 3.4,
     "ozone": 35.0,
     "sulphur_dioxide": 1.0,
-    "carbon_monoxide": 143.0
+    "carbon_monoxide": 146.0
    },
    "weather": {
     "temperature_2m": 23.3,
@@ -6968,7 +6968,7 @@
     {
      "horizon_h": 6,
      "pm2_5": 4.5,
-     "low": 2.0,
+     "low": 1.9,
      "high": 6.6,
      "aqi": 25,
      "category": "Good",
@@ -7005,7 +7005,7 @@
     "nitrogen_dioxide": 4.1,
     "ozone": 35.0,
     "sulphur_dioxide": 0.7,
-    "carbon_monoxide": 178.0
+    "carbon_monoxide": 181.0
    },
    "weather": {
     "temperature_2m": 24.9,
@@ -7264,7 +7264,7 @@
     "nitrogen_dioxide": 2.2,
     "ozone": 35.0,
     "sulphur_dioxide": 1.1,
-    "carbon_monoxide": 209.0
+    "carbon_monoxide": 160.0
    },
    "weather": {
     "temperature_2m": 26.4,
@@ -7485,7 +7485,7 @@
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.8,
+     "pm2_5": 3.9,
      "low": 1.9,
      "high": 6.3,
      "aqi": 21,
@@ -7494,10 +7494,10 @@
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.0,
+     "pm2_5": 5.1,
      "low": 3.0,
      "high": 8.4,
-     "aqi": 28,
+     "aqi": 29,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
