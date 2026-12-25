@@ -5,12 +5,33 @@
     <script src="/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Hangin': the air in 29 Philippine cities right now and over the next 24 hours, in plain words, with an honest record of how often the forecast is right." />
+    <link rel="canonical" href="https://hangin-zeref.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Hangin': where's the air heading?" />
     <meta property="og:description" content="The air in 29 Philippine cities over the next 24 hours, in plain words." />
     <meta property="og:url" content="https://hangin-zeref.vercel.app/" />
     <meta property="og:image" content="https://hangin-zeref.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hangin'",
+      "url": "https://hangin-zeref.vercel.app/",
+      "description": "The air in 29 Philippine cities over the next 24 hours, in plain words.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "isAccessibleForFree": true,
+      "image": "https://hangin-zeref.vercel.app/og.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "John Andrei Martinez",
+        "url": "https://johnandrei.vercel.app/"
+      }
+    }
+    </script>
     <link rel="icon" type="image/png" href="/hangin-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +39,31 @@
     <title>Hangin': where's the air heading?</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- What App.jsx draws while the forecasts load, so the page has words before the script runs.
+         React replaces it. Change the text in both places (src/first-paint.test.js checks). -->
+    <div id="root">
+      <a class="skip" href="#air">Skip the map</a>
+      <nav class="top" aria-label="Site">
+        <a class="brand" href="/"><img src="/hangin-logo.png" alt="" width="28" height="28" />Hangin'</a>
+        <a href="/case-study.html">Case study</a>
+        <a href="https://github.com/Zeref538/hangin" aria-label="Source on GitHub"><svg width="15" height="15"></svg> <span>Source</span></a>
+        <button class="themebtn" style="visibility:hidden"><svg width="16" height="16"></svg></button>
+      </nav>
+      <header class="hero">
+        <h1><span>How's the air</span> <span>hangin'?</span></h1>
+        <div>
+          <p><i lang="tl">Hangin</i> is Tagalog for wind. We watch the air over the Philippines and predict where it's heading over the next 24 hours, in words anyone can understand.</p>
+          <p role="status">Checking the air…</p>
+          <noscript><p>The map and the forecasts need JavaScript. The case study works without it.</p></noscript>
+        </div>
+      </header>
+      <section class="mapsection" aria-hidden="true"><div class="mapbox full"></div></section>
+      <footer class="site">
+        <p>Forecasts are estimates, not official government readings.</p>
+        <p>Air and weather data from <a href="https://open-meteo.com/">Open-Meteo</a>. Predictions from our own machine-learning model (scikit-learn). Health levels follow the US EPA air-quality index.</p>
+        <p>Free and open source. A portfolio project by <a href="https://github.com/Zeref538/hangin">John Andrei Martinez</a>. <a href="/case-study.html">Read the case study</a>.</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
