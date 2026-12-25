@@ -4,7 +4,7 @@ import { fmtTime } from "./aqi.js";
 export function Learned({ backtest, model }) {
   const signals = backtest.features?.length ?? 33;
   return (
-    <section className="sec split">
+    <section className="sec split band">
       <div>
         <h2>What it learned from</h2>
         <p>

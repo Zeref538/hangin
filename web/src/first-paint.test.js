@@ -10,6 +10,6 @@ test("index.html says what App.jsx draws first", () => {
   const html = read("../index.html"), app = words(read("./App.jsx"));
   const texts = [...html.match(/<div id="root">[^]*<\/div>\s*<script/)[0]
     .replace(/<noscript>[^]*?<\/noscript>/g, "").matchAll(/<(h1|p)\b[^>]*>([^]*?)<\/\1>/g)].map((m) => words(m[2]));
-  assert.equal(texts.length, 6);
+  assert.equal(texts.length, 4);
   for (const t of texts) assert.ok(app.includes(t), `not in App.jsx: ${t}`);
 });

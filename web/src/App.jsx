@@ -239,15 +239,17 @@ export default function App() {
       </main>}
 
       <footer className="site">
-        <p>Forecasts are estimates, not official government readings.</p>
-        <p>
-          Air and weather data from <a href="https://open-meteo.com/">Open-Meteo</a>. Predictions from
-          our own machine-learning model (scikit-learn). Health levels follow the US EPA air-quality index.
-        </p>
-        <p>
-          Free and open source. A portfolio project by <a href="https://github.com/Zeref538/hangin">John
-          Andrei Martinez</a>. <a href="/case-study.html">Read the case study</a>.
-        </p>
+        <div className="inner">
+          <a className="maker" href="https://johnandrei.vercel.app">
+            Made by John Andrei Martinez
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+          </a>
+          <a className="study" href="/case-study.html">Read the case study</a>
+          <p>
+            Forecasts are estimates, not official government readings. Air and weather data
+            from <a href="https://open-meteo.com/">Open-Meteo</a>. Health levels follow the US EPA air-quality index.
+          </p>
+        </div>
       </footer>
     </>
   );

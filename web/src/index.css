@@ -5,14 +5,14 @@
    air-quality colour. --sky is only for predictions and links. See DESIGN.md. */
 :root, :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #050f14; --surface: #0a1a21; --line: rgba(190, 225, 235, 0.14); --line-2: rgba(190, 225, 235, 0.3);
+  --bg: #050f14; --band: #0c232d; --surface: #0a1a21; --line: rgba(190, 225, 235, 0.14); --line-2: rgba(190, 225, 235, 0.3);
   --ink: #eef6f7; --ink-2: #b3c6cc; --muted: #8aa0a8; --sky: #6fd3ff; --warn: #ff8f8f;
   --cat-good: #4dd179; --cat-moderate: #f5d442; --cat-usg: #f5a35c;
   --cat-unhealthy: #e66767; --cat-very: #a678b8; --cat-hazardous: #c46a7d;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f1f5f6; --surface: #ffffff; --line: rgba(7, 40, 52, 0.14); --line-2: rgba(7, 40, 52, 0.34);
+  --bg: #f1f5f6; --band: #e0eaed; --surface: #ffffff; --line: rgba(7, 40, 52, 0.14); --line-2: rgba(7, 40, 52, 0.34);
   --ink: #07161c; --ink-2: #36484f; --muted: #52656d; --sky: #0b6e99; --warn: #b91c1c;
   /* category words as TEXT, each at least 4.5:1 on the tinted air section */
   --cat-good: #146c33; --cat-moderate: #855008; --cat-usg: #a83a0b;
@@ -45,7 +45,7 @@ button { cursor: pointer; }
 .note { font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
 .note b { color: var(--ink-2); }
 
-.top, .hero, .air .inner, .sec, .site { width: min(100% - 2 * var(--pad), 1280px); margin-inline: auto; }
+.top, .hero, .air .inner, .site .inner { width: min(100% - 2 * var(--pad), 1280px); margin-inline: auto; }
 :root { --pad: clamp(1.25rem, 4vw, 4rem); --out: cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* ---------- top of the page: short, so the map is on the first screen ---------- */
@@ -199,7 +199,10 @@ summary { cursor: pointer; font-weight: 650; color: var(--ink) !important; min-h
 details p { font-size: 1rem; padding-block: 0.25rem 0.5rem; }
 
 /* ---------- sections below ---------- */
-.sec { padding-block: clamp(4rem, 8vw, 7rem) 0; }
+/* each section is a full-width band; the side padding keeps its content on the 1280px grid */
+.sec { padding: clamp(4rem, 7vw, 6.5rem) max(var(--pad), (100% - 1280px) / 2); }
+.sec.band { background: var(--band); }
+[data-theme="light"] .sec:not(.band) { background: #fff; }
 .sec > h2 + p, .split h2 + p { margin-top: 1.1rem; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .split p + p { margin-top: 1rem; }
@@ -246,8 +249,16 @@ td { color: var(--ink); }
 .facts div { display: grid; grid-template-columns: minmax(7.5rem, 2fr) 3fr; gap: 1.5rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--line); }
 .facts dt { font-size: clamp(2.25rem, 4.6vw, 4rem); font-weight: 800; font-stretch: 118%; line-height: 1.1; letter-spacing: -0.02em; }
 
-.site { margin-top: clamp(4rem, 9vw, 8rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem clamp(1.5rem, 4vw, 4rem); font-size: 0.9375rem; }
-.site p:first-child { color: var(--ink); font-weight: 650; }
+.site { background: #02080b; color: #b3c6cc; }
+[data-theme="light"] .site { background: #07212b; }
+.site .inner { display: grid; grid-template-columns: 1fr auto; gap: 1.75rem 3rem; align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.site a { color: #eef6f7; }
+.site .maker { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; font-size: clamp(1.0625rem, 2.2vw, 1.75rem); font-weight: 750; font-stretch: 112%; line-height: 1.2; text-decoration-color: #6fd3ff; }
+.site .maker svg { flex: none; width: 0.8em; height: 0.8em; color: #6fd3ff; transition: transform 250ms var(--out); }
+.site .maker:hover svg { transform: translate(3px, -3px); }
+.site .study { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.site p { grid-column: 1 / -1; max-width: 88ch; font-size: 0.9375rem; }
+.site :focus-visible { outline-color: #6fd3ff; }
 
 /* scrolling blows headings in and fills the bars; browsers without this just show them */
 @supports (animation-timeline: view()) {
@@ -272,7 +283,7 @@ td { color: var(--ink); }
   .bands span:last-child i { margin: 0; }
   .hero h1 { font-size: min(5rem, 12.6vw); }
   .hero h1 span { display: block; }
-  .hero div, .split, .site { grid-template-columns: minmax(0, 1fr); }
+  .hero div, .split, .site .inner { grid-template-columns: minmax(0, 1fr); }
   .air .inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "verdict" "time" "acts" "scale" "why"; }
   .rank { columns: 2; }
   .jumps { grid-auto-flow: row; }

@@ -14,11 +14,14 @@ page changes with it.
 | Name | Dark | Light | Used for |
 |---|---|---|---|
 | `--bg` | `#050f14` | `#f1f5f6` | page |
+| `--band` | `#0c232d` | `#e0eaed` | every second section below the air section |
 | `--surface` | `#0a1a21` | `#ffffff` | controls, tables |
 | `--ink`, `--ink-2`, `--muted` | `#eef6f7`, `#b3c6cc`, `#8aa0a8` | `#07161c`, `#36484f`, `#52656d` | headings, text, notes |
 | `--sky` | `#6fd3ff` | `#0b6e99` | predictions and links, nothing else |
 | `--air` | the picked hour's level | same | set in `Air.jsx` |
 
+- Below the air section, full-width sections alternate `--bg` (white in light mode) and `--band`. The footer closes
+  the page in deep sea blue in both themes: maker link to the portfolio, case study, sources.
 - `--cat-*` holds the six air levels. The light set is darker so the words stay readable.
 - Dark mode mixes 10% of `--air` into the air section. Light mode uses a fixed cool
   `#e0eaed`, because the yellow level turned the tint cream.
