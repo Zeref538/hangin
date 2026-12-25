@@ -46,7 +46,7 @@ button { cursor: pointer; }
 .note b { color: var(--ink-2); }
 
 .top, .hero, .air .inner, .sec, .site { width: min(100% - 2 * var(--pad), 1280px); margin-inline: auto; }
-:root { --pad: clamp(1.25rem, 4vw, 4rem); }
+:root { --pad: clamp(1.25rem, 4vw, 4rem); --out: cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* ---------- top of the page: short, so the map is on the first screen ---------- */
 .skip { position: absolute; left: -99vw; z-index: 2000; background: var(--ink); color: var(--bg); padding: 0.75rem 1.25rem; }
@@ -63,9 +63,17 @@ button { cursor: pointer; }
 }
 .themebtn:hover { color: var(--ink); background: var(--line); }
 
-.hero { padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(1.5rem, 2.6vw, 2.25rem); }
-.hero h1 { font-size: min(6rem, 6.4vw); white-space: nowrap; animation: gust 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@keyframes gust { from { font-stretch: 75%; letter-spacing: -0.04em; } }
+.hero { position: relative; isolation: isolate; padding-block: clamp(1rem, 3vw, 2.75rem) clamp(1.75rem, 3vw, 2.75rem); }
+.wind { position: absolute; z-index: -1; top: -4rem; left: calc(50% - 50vw); width: 100vw; height: calc(100% + 4rem); color: var(--ink-2); pointer-events: none; --thin: rgb(0 0 0 / 0.22); mask-image: linear-gradient(var(--thin), #000 28%, #000 48%, var(--thin) 66%); }
+.hero h1 { font-size: min(6.5rem, 6.9vw); white-space: nowrap; line-height: 1; }
+/* the words are blown in from the left, one after another */
+.hero h1 i { display: inline-block; font-style: normal; animation: gust 1s var(--out) both; }
+.hero h1 i:nth-child(2) { animation-delay: 70ms; }
+.hero h1 i:nth-child(3) { animation-delay: 140ms; }
+.hero h1 span + span i { animation-delay: 230ms; }
+@keyframes gust { from { opacity: 0; font-stretch: 75%; transform: translateX(-0.9em) skewX(14deg); } }
+.settle { animation: settle 450ms var(--out) both; }
+@keyframes settle { from { opacity: 0; transform: translateX(-14px); } }
 .hero div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(0.9rem, 1.6vw, 1.4rem); }
 .mapbox:empty { background: var(--surface); }
 
@@ -99,7 +107,8 @@ button { cursor: pointer; }
   margin-block: 0.18em 0.22em; white-space: nowrap; animation: blow 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes blow { from { font-stretch: 80%; opacity: 0; transform: translateX(-0.25em); } }
-.score { font-size: 1.25rem; line-height: 1.4; }
+.score { font-size: 1.25rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.score b:first-of-type { font-size: clamp(3.25rem, 6vw, 5rem); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -0.03em; margin-inline: 0.06em; }
 .when { margin-top: 0.2rem; min-height: 3.2em; }
 .advice { color: var(--ink); font-size: 1.1875rem; line-height: 1.5; max-width: 46ch; margin-block: 0.4rem 1.25rem; }
 .verdict .note + .note { margin-top: 0.5rem; }
@@ -108,7 +117,8 @@ button { cursor: pointer; }
 .acts ul { margin-block: 0.75rem 1rem; }
 .acts li { display: grid; grid-template-columns: 24px 1fr auto; gap: 0.9rem; align-items: center; padding-block: 0.8rem; border-top: 1px solid var(--line-2); line-height: 1.35; color: var(--ink); }
 .acts li:last-child { border-bottom: 1px solid var(--line-2); }
-.acts li b { font-weight: 750; font-stretch: 108%; }
+.acts li b { font-weight: 750; font-stretch: 108%; animation: settle 350ms var(--out); }
+.acts li:nth-child(2) b { animation-delay: 40ms; } .acts li:nth-child(3) b { animation-delay: 80ms; } .acts li:nth-child(n + 4) b { animation-delay: 120ms; }
 
 /* ---------- timeline ---------- */
 .timeline { grid-area: time; min-width: 0; }
@@ -119,12 +129,23 @@ button { cursor: pointer; }
 .k.predicted { border-top: 2.5px dashed var(--sky); }
 .k.limit { border-top: 2px dotted var(--cat-good); }
 .k.band { height: 12px; border: 0; background: color-mix(in oklab, transparent, var(--sky) 28%); }
-.plot { position: relative; height: clamp(220px, 30vw, 340px); margin-top: 2rem; cursor: ew-resize; touch-action: pan-y; user-select: none; border-bottom: 1px solid var(--line-2); }
+.plot { position: relative; height: clamp(240px, 32vw, 400px); margin-top: 2rem; cursor: ew-resize; touch-action: pan-y; user-select: none; border-bottom: 1px solid var(--line-2); }
 .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .plot polyline, .plot line { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .plot polyline.measured { stroke: var(--ink); stroke-width: 2.5; }
 .plot polyline.predicted { stroke: var(--sky); stroke-width: 2.5; stroke-dasharray: 1 7; }
-.plot .area { fill: color-mix(in oklab, transparent, var(--air) 20%); transition: fill 700ms ease; }
+.plot .area { fill: url(#airfill); }
+#airfill stop { stop-color: var(--air); stop-opacity: 0.42; transition: stop-color 700ms ease; }
+#airfill stop + stop { stop-opacity: 0.04; }
+/* first look: the wind draws the line from the past into the forecast */
+.plot.wait svg { clip-path: inset(-20% 100% -20% 0); }
+.plot.draw svg { animation: draw 1.6s cubic-bezier(0.5, 0, 0.2, 1) both; }
+@keyframes draw { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+.plot.wait .pt, .plot.wait .handle, .plot.wait .nowlbl { opacity: 0; }
+.plot.draw .pt { animation: pop 400ms var(--out) calc(var(--at) * 1.35s) both; }
+.plot.draw .handle, .plot.draw .nowlbl { animation: appear 400ms ease 1.1s both; }
+@keyframes pop { from { opacity: 0; transform: scale(0); } }
+@keyframes appear { from { opacity: 0; } }
 .plot .band { fill: color-mix(in oklab, transparent, var(--sky) 20%); }
 .plot .limit { stroke: var(--cat-good); stroke-width: 1.25; stroke-dasharray: 2 5; }
 .plot .nowline { stroke: var(--ink-2); stroke-width: 1; }
@@ -136,11 +157,14 @@ button { cursor: pointer; }
   position: absolute; top: -1.1rem; left: 0; transform: translateX(calc(var(--at) * -100%)); white-space: nowrap;
   background: var(--ink); color: var(--bg); font-weight: 700; font-size: 0.875rem; line-height: 1; padding: 0.45rem 0.6rem; border-radius: 4px;
 }
+.handle i { transition: background-color 400ms ease, transform 150ms var(--out); }
+.plot:hover .handle i { transform: scale(1.15); }
+.plot:active .handle i { transform: scale(0.95); }
 .plot input:focus-visible ~ .handle i { outline: 2px solid var(--sky); outline-offset: 3px; }
 .hours { position: relative; height: 1.75rem; font-size: 0.8125rem; }
 .hours span { position: absolute; top: 0.4rem; transform: translateX(-50%); white-space: nowrap; }
 .hint { font-size: 0.9375rem; margin-top: 0.25rem; }
-.jumps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 1.25rem; border-top: 1px solid var(--line-2); }
+.jumps { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 1.25rem; border-top: 1px solid var(--line-2); }
 .jumps button {
   display: grid; gap: 0.1rem; align-content: start; text-align: left; padding: 0.9rem 1rem 1rem 0; border: 0; background: none;
   border-top: 3px solid transparent; margin-top: -2px; line-height: 1.4;
@@ -149,7 +173,14 @@ button { cursor: pointer; }
 .jumps button b { font-size: 1.5rem; font-weight: 800; font-stretch: 115%; line-height: 1.2; }
 .jumps button small { font-size: 0.875rem; }
 .jumps button:hover { border-top-color: var(--line-2); }
-.jumps button[aria-pressed="true"] { border-top-color: var(--ink); }
+.jumps button > * { transition: transform 200ms var(--out); }
+.jumps button:active > * { transform: translateY(2px); }
+/* one marker slides between the hours */
+.jumps::before {
+  content: ""; position: absolute; top: -2px; left: 0; height: 3px; width: calc(100% / var(--n)); background: var(--ink);
+  transform: translateX(calc(var(--i) * 100%)); transition: transform 380ms var(--out), opacity 200ms ease;
+}
+.jumps.off::before { opacity: 0; }
 .trend { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: 0.4rem; font-weight: 500 !important; font-size: 0.875rem; color: var(--ink-2) !important; }
 .trend.worse svg { transform: rotate(-40deg); } .trend.better svg { transform: rotate(40deg); }
 
@@ -188,17 +219,22 @@ details p { font-size: 1rem; padding-block: 0.25rem 0.5rem; }
 .rank button::after { content: ""; position: absolute; left: var(--limit); bottom: 1px; width: 1.5px; height: 9px; background: var(--ink-2); }
 .rank button i { position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; transform-origin: left; transform: scaleX(var(--w)); }
 .rank button:hover, .rank button[aria-current] { color: var(--ink); }
+.rank button span { transition: transform 200ms var(--out); }
+.rank button:hover > span:first-of-type { transform: translateX(6px); }
 .rank button:hover i { height: 5px; bottom: 3px; }
 .rank button[aria-current] span { font-weight: 750; text-decoration: underline; text-underline-offset: 0.25em; }
 
 .sechead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
-.mode { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: clip; }
-.mode button { min-height: 44px; padding: 0 1.1rem; border: 0; background: none; font-weight: 600; font-size: 0.9375rem; }
+.mode { position: relative; isolation: isolate; display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-2); border-radius: 8px; overflow: clip; }
+.mode::before { content: ""; position: absolute; z-index: -1; inset: 0 50% 0 0; background: var(--ink); transition: transform 320ms var(--out); }
+.mode.second::before { transform: translateX(100%); }
+.mode button { min-height: 44px; padding: 0 1.1rem; border: 0; background: none; font-weight: 600; font-size: 0.9375rem; transition: color 200ms ease; }
 .mode button:hover { color: var(--ink); }
-.mode button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.mode button[aria-selected="true"] { color: var(--bg); }
 .mode button:focus-visible { outline-offset: -4px; }
-.trust > p { font-size: 1.1875rem; line-height: 1.55; margin-bottom: 1rem; }
-.trust > p.note { font-size: 0.9375rem; }
+.trust .settle > p { font-size: 1.1875rem; line-height: 1.55; margin-bottom: 1rem; }
+.trust .simple { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 clamp(1.5rem, 3.5vw, 3.5rem); }
+.trust .settle > p.note { font-size: 0.9375rem; }
 .trust h3 { margin-block: 2.5rem 0.5rem; }
 .scroll { overflow-x: auto; margin-block: 0.75rem 1rem; }
 table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: 0.9375rem; }
@@ -208,12 +244,26 @@ th { font-weight: 600; color: var(--muted); vertical-align: bottom; line-height:
 td { color: var(--ink); }
 
 .facts div { display: grid; grid-template-columns: minmax(7.5rem, 2fr) 3fr; gap: 1.5rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--line); }
-.facts dt { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; font-stretch: 118%; line-height: 1.1; letter-spacing: -0.02em; }
+.facts dt { font-size: clamp(2.25rem, 4.6vw, 4rem); font-weight: 800; font-stretch: 118%; line-height: 1.1; letter-spacing: -0.02em; }
 
 .site { margin-top: clamp(4rem, 9vw, 8rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem clamp(1.5rem, 4vw, 4rem); font-size: 0.9375rem; }
 .site p:first-child { color: var(--ink); font-weight: 650; }
 
+/* scrolling blows headings in and fills the bars; browsers without this just show them */
+@supports (animation-timeline: view()) {
+  main .sec h2 { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 130%; }
+  .rail i, .rank button i { animation: fill linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+}
+@keyframes drift { from { opacity: 0.1; transform: translateX(-0.8em) skewX(6deg); } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* theme switch: the new theme spreads from the button */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: spread 650ms cubic-bezier(0.5, 0, 0.2, 1); mix-blend-mode: normal; }
+@keyframes spread { from { clip-path: circle(0 at var(--from)); } to { clip-path: circle(150vmax at var(--from)); } }
+
 @media (max-width: 860px) {
+  .jumps::before { display: none; }
   .top .stamp { order: 9; width: 100%; max-width: none; padding-bottom: 0.25rem; }
   .top { gap: 0 0.75rem; }
   .rank button { font-stretch: 90%; }

@@ -87,7 +87,7 @@ export function Trust({ data }) {
     <section className="sec trust">
       <div className="sechead">
         <h2>Can you trust these predictions?</h2>
-        <span className="mode" role="tablist" aria-label="Explanation level">
+        <span className={`mode ${expert ? "second" : ""}`} role="tablist" aria-label="Explanation level">
           <button role="tab" aria-selected={!expert} onClick={() => setExpert(false)}>
             Simple
           </button>
@@ -98,7 +98,7 @@ export function Trust({ data }) {
       </div>
 
       {!expert ? (
-        <>
+        <div className="settle simple" key="simple">
           <p>
             We hid a whole year of air ({from} to {to}, every season) from the model,
             then made it forecast that year and checked its answers. Half a day ahead,
@@ -119,9 +119,9 @@ export function Trust({ data }) {
             2022 to 2024 had lost almost all of its 1-hour edge by 2026 ({h1.shipped_lift_pct}%
             better than the simple guess, vs {h1.retrained_lift_pct}% after retraining).
           </p>
-        </>
+        </div>
       ) : (
-        <>
+        <div className="settle" key="expert">
           <p>
             Walk-forward test: same hyperparameters, trained on all hours before {from},
             tested on the full year after (purged so no target crosses the split),
@@ -155,7 +155,7 @@ export function Trust({ data }) {
             for the 5 training metros; the other cities use the same pooled model
             without city-specific verification.
           </p>
-        </>
+        </div>
       )}
       <LiveScore live={data.live} />
     </section>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Specks, { SPECK_UG } from "./Specks.jsx";
 import Timeline from "./Timeline.jsx";
+import { Num } from "./glide.js";
 import { agoLabel, catMeta, fmtTime, horizonLabel, scorePct, severity, timeline, upcoming } from "./aqi.js";
 
 /* ---------- activity guide: concrete go / caution / skip advice ---------- */
@@ -71,12 +72,12 @@ export default function Air({ city, cities, onPick }) {
             {verb}
           </p>
           <div className="fit">
-            <h2 key={meta.word} style={{ color: meta.ink, "--len": meta.word.length }}>
+            <h2 key={city.id + meta.word} style={{ color: meta.ink, "--len": meta.word.length }}>
               <span className="vh">Air in {city.name}: </span>{meta.word}
             </h2>
           </div>
           <p className="score">
-            Air score <b>{p.aqi}</b> out of 500, from <b>{p.pm2_5} µg/m³</b> of PM2.5.
+            Air score <b><Num v={p.aqi} /></b> out of 500, from <b><Num v={p.pm2_5} digits={1} /> µg/m³</b> of PM2.5.
           </p>
           <p className="when" aria-live="polite">{note}</p>
           <p className="advice">{meta.plain}</p>
@@ -97,7 +98,7 @@ export default function Air({ city, cities, onPick }) {
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
                        strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={a.icon} /></svg>
                   <span>{a.label}</span>
-                  <b style={{ color: s.color }}>{s.word}</b>
+                  <b key={s.word} style={{ color: s.color }}>{s.word}</b>
                 </li>
               );
             })}

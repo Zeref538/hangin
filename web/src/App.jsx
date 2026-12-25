@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import CityMap from "./CityMap.jsx";
 import Air from "./Air.jsx";
+import Wind from "./Wind.jsx";
+import { calm } from "./glide.js";
 import { CityRanking, Pollutants } from "./Panels.jsx";
 import { Learned, Trust } from "./Trust.jsx";
 import { catMeta, fmtTime, haversineKm } from "./aqi.js";
@@ -8,10 +11,18 @@ import { catMeta, fmtTime, haversineKm } from "./aqi.js";
 function ThemeButton() {
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
   const next = theme === "dark" ? "light" : "dark";
-  const flip = () => {
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) { /* private mode: still switches, just not remembered */ }
-    setTheme(next);
+  const flip = (e) => {
+    const root = document.documentElement;
+    const go = () => {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) { /* private mode: still switches, just not remembered */ }
+      flushSync(() => setTheme(next));
+    };
+    if (!document.startViewTransition || calm()) return go();
+    // the new theme spreads out from the button
+    const b = e.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--from", `${b.x + b.width / 2}px ${b.y + b.height / 2}px`);
+    document.startViewTransition(go);
   };
   return (
     <button className="themebtn" onClick={flip} aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}>
@@ -105,7 +116,7 @@ function Summary({ cities, onPick }) {
   const clean = sorted.filter((c) => c.now.category === "Good").length;
   const city = (c) => <button className="inline" onClick={() => onPick(c.id)}>{c.name}</button>;
   return (
-    <p>
+    <p className="settle">
       <b>{clean} of {cities.length} Philippine cities</b> had clean air at the last check.
       Cleanest: {city(sorted[0])} ({sorted[0].now.pm2_5}). Haziest: {city(sorted.at(-1))} ({sorted.at(-1).now.pm2_5}).
       The average was {avg.toFixed(1)} µg/m³ of fine dust.
@@ -151,6 +162,8 @@ export default function App() {
 
   // GitHub delays scheduled runs, so a few hours old is normal; the usual gap is about 8h, so past that say so
   const ageH = data ? (Date.now() - Date.parse(data.generated_at)) / 36e5 : 0;
+  const winds = data ? data.cities.map((c) => c.weather?.wind_speed_10m).filter((v) => v != null) : [];
+  const wind = winds.length ? winds.reduce((a, b) => a + b, 0) / winds.length : undefined;
   const city = data && (data.cities.find((c) => c.id === cityId) ?? data.cities[0]);
 
   return (
@@ -166,7 +179,8 @@ export default function App() {
       </nav>
 
       <header className="hero">
-        <h1><span>How's the air</span> <span>hangin'?</span></h1>
+        <Wind kmh={wind} />
+        <h1><span><i>How's</i> <i>the</i> <i>air</i></span> <span><i>hangin'?</i></span></h1>
         <div>
           <p>
             <i lang="tl">Hangin</i> is Tagalog for wind. We watch the air over the Philippines and

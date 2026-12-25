@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { catMeta, fmtTime, horizonLabel, upcoming } from "./aqi.js";
+import { along, calm, useGlide } from "./glide.js";
 
 const LIMIT = 9; // µg/m³, top of the EPA "Good" band
 const phHour = (iso) => +iso.slice(11, 13);
@@ -18,21 +19,42 @@ function Trend({ from, to }) {
 }
 
 /* Two measured days and one predicted day on a true time axis. Only real points can be picked. */
-export default function Timeline({ city, points, sel, onSel }) {
+export default function Timeline({ city, points: real, sel, onSel }) {
   const plot = useRef(null), slider = useRef(null);
+  // "" = plain, "wait" = below the screen, "draw" = drawing itself, once, when first seen
+  const [stage, setStage] = useState("");
+  useLayoutEffect(() => {
+    if (calm() || plot.current.getBoundingClientRect().top < innerHeight) return;
+    setStage("wait");
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setStage("draw"); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(plot.current);
+    return () => io.disconnect();
+  }, []);
+
+  // the curve bends from one city's shape to the next; labels and picking use the real numbers
+  const n = real.length;
+  const flat = useGlide([
+    Math.max(LIMIT * 1.4, ...real.map((p) => p.high ?? p.pm2_5)) * 1.18,
+    ...real.map((p) => p.pm2_5), ...real.map((p) => p.low ?? p.pm2_5), ...real.map((p) => p.high ?? p.pm2_5),
+  ], 650);
+  const top = flat[0];
+  const points = real.map((p, i) => ({ ...p, pm2_5: flat[1 + i], low: flat[1 + n + i], high: flat[1 + 2 * n + i] }));
   const start = points[0].h, span = points.at(-1).h - start;
-  const top = Math.max(LIMIT * 1.4, ...points.map((p) => p.high ?? p.pm2_5)) * 1.18;
   const x = (h) => ((h - start) / span) * 100;
   const y = (ug) => 100 - (ug / top) * 100;
   const line = (ps, val = (p) => p.pm2_5) => ps.map((p) => `${x(p.h).toFixed(2)},${y(val(p)).toFixed(2)}`);
 
   const measured = points.filter((p) => p.kind === "measured");
   const ahead = [measured.at(-1), ...points.filter((p) => p.kind === "predicted")];
-  const band = [...line(ahead, (p) => p.high ?? p.pm2_5), ...line(ahead, (p) => p.low ?? p.pm2_5).reverse()];
+  const band = [...line(ahead, (p) => p.high), ...line(ahead, (p) => p.low).reverse()];
   const nowH = (Date.now() - Date.parse(`${city.now.time}+08:00`)) / 36e5;
-  const p = points[sel], meta = catMeta(p.category);
+  const p = real[sel], meta = catMeta(p.category);
   const lastI = measured.length - 1;
   const next = upcoming(city);
+
+  const [hx] = useGlide([x(p.h)], 260);
+  const hy = along(points.map((q) => [x(q.h), y(q.pm2_5)]), hx); // the handle rides the line
+  const jump = [lastI, ...next.map((f) => points.findIndex((q) => q.horizon_h === f.horizon_h))].indexOf(sel);
 
   const pickAt = (e) => {
     const b = plot.current.getBoundingClientRect();
@@ -52,13 +74,14 @@ export default function Timeline({ city, points, sel, onSel }) {
         </ul>
       </div>
 
-      <div className="plot" ref={plot}
+      <div className={`plot ${stage}`} ref={plot}
            onPointerDown={(e) => { plot.current.setPointerCapture(e.pointerId); slider.current.focus({ preventScroll: true }); if (e.pointerType === "mouse") pickAt(e); }}
            onPointerMove={(e) => e.buttons && pickAt(e)} onClick={pickAt}>
         <input ref={slider} type="range" className="vh" min="0" max={points.length - 1} value={sel}
                onChange={(e) => onSel(+e.target.value)} aria-label={`Hour to show for ${city.name}`}
                aria-valuetext={`${fmtTime(p.time)}, ${p.kind}: ${p.pm2_5} µg/m³, score ${p.aqi}, ${meta.word}`} />
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="airfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" /><stop offset="1" /></linearGradient></defs>
           <polygon className="area" points={[`${x(start)},100`, ...line(measured), `${x(0)},100`].join(" ")} />
           <polygon className="band" points={band.join(" ")} />
           <line className="limit" x1="0" x2="100" y1={y(LIMIT)} y2={y(LIMIT)} />
@@ -70,10 +93,10 @@ export default function Timeline({ city, points, sel, onSel }) {
         {nowH > 0 && nowH < points.at(-1).h &&
           <span className="nowlbl" style={{ left: `${x(nowH)}%` }}>now</span>}
         {ahead.slice(1).map((q) => (
-          <i className="pt" key={q.h} style={{ left: `${x(q.h)}%`, top: `${y(q.pm2_5)}%` }} />
+          <i className="pt" key={q.h} style={{ left: `${x(q.h)}%`, top: `${y(q.pm2_5)}%`, "--at": x(q.h) / 100 }} />
         ))}
-        <div className="handle" style={{ left: `${x(p.h)}%`, "--at": x(p.h) / 100 }}>
-          <i style={{ top: `${y(p.pm2_5)}%` }} />
+        <div className="handle" style={{ left: `${hx}%`, "--at": hx / 100 }}>
+          <i style={{ top: `${hy}%` }} />
           <span>{p.pm2_5} µg/m³</span>
         </div>
       </div>
@@ -92,7 +115,7 @@ export default function Timeline({ city, points, sel, onSel }) {
       </div>
       <p className="hint">Drag across the chart, or use the arrow keys, to see any hour.</p>
 
-      <div className="jumps">
+      <div className={`jumps ${jump < 0 ? "off" : ""}`} style={{ "--i": Math.max(jump, 0), "--n": next.length + 1 }}>
         <button aria-pressed={sel === lastI} onClick={() => onSel(lastI)}>
           <span>Last reading</span>
           <b style={{ color: catMeta(city.now.category).ink }}>{catMeta(city.now.category).word}</b>

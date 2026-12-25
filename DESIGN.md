@@ -31,10 +31,17 @@ and heavy (800). Body text is normal width. The map keeps Inter.
 
 ## Motion
 
-- The headline widens once on load.
+- The headline is blown in from the left once on load, word by word.
+- Thin wind lines run behind it. They move faster when the measured wind is stronger and bend
+  around the mouse. They are `--ink-2`, and thin out where small text sits on top.
+- The chart draws itself once, the first time it is seen. Picking another city or hour moves
+  the line, the handle and the score to the new value instead of swapping them.
+- Section headings drift in and the bars fill as they are scrolled into view (browsers without
+  scroll timelines show them finished).
+- A theme switch spreads from its button.
 - The specks are a picture of the data: one speck is 0.1 µg/m³, and they drift at the
   measured wind speed.
-- With "reduce motion" on, both stay still.
+- With "reduce motion" on, all of it stays still: values jump straight to the end.
 
 ## The map stays as it is
 
