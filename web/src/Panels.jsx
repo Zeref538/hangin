@@ -47,7 +47,7 @@ export function CityRanking({ cities, activeId, onPick }) {
   const rows = [...cities].sort((a, b) => a.now.pm2_5 - b.now.pm2_5);
   const max = Math.max(9, rows.at(-1).now.pm2_5);
   return (
-    <section className="sec band">
+    <section className="sec band" id="cities">
       <h2>All {cities.length} cities, cleanest to haziest</h2>
       <p>
         PM2.5 in µg/m³ at the last check. The small tick on each line is the clean-air limit, 9 µg/m³.

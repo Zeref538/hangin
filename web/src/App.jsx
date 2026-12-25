@@ -36,11 +36,32 @@ function ThemeButton() {
   );
 }
 
-const GitHubIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-  </svg>
-);
+/* ---------- the bar that stays on top, with the section on screen marked ---------- */
+const LINKS = [["map", "Map"], ["air", "Forecast"], ["cities", "Cities"], ["trust", "Accuracy"]];
+
+function Nav({ stamp, late, ready }) {
+  const [here, setHere] = useState(null);
+  useEffect(() => {
+    if (!ready) return;
+    // a section counts as "here" while it crosses the middle of the screen
+    const io = new IntersectionObserver((es) => es.forEach((e) =>
+      setHere((h) => e.isIntersecting ? e.target.id : h === e.target.id ? null : h)), { rootMargin: "-50% 0px" });
+    LINKS.forEach(([id]) => io.observe(document.getElementById(id)));
+    return () => io.disconnect();
+  }, [ready]);
+  return (
+    <nav className="top" aria-label="Site">
+      <a className="brand" href="/"><img src="/hangin-logo.png" alt="" width="30" height="30" />Hangin'</a>
+      <div className="links">
+        {LINKS.map(([id, name]) => <a key={id} href={`#${id}`} aria-current={here === id || undefined}>{name}</a>)}
+        <a className="study" href="/case-study.html">Case study</a>
+      </div>
+      {stamp && <p className="stamp">Checked {stamp}<span>, Manila time</span>
+        {late && <b>{late}h old<span>, may be out of date</span></b>}</p>}
+      <ThemeButton />
+    </nav>
+  );
+}
 
 /* ---------- searchable city picker ---------- */
 function CitySearch({ cities, activeId, onPick }) {
@@ -169,14 +190,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#air">Skip the map</a>
-      <nav className="top" aria-label="Site">
-        <a className="brand" href="/"><img src="/hangin-logo.png" alt="" width="28" height="28" />Hangin'</a>
-        {data && <p className="stamp">Last checked {fmtTime(data.generated_at)}, Manila time
-          {ageH > 8 && <b>{Math.round(ageH)}h old, may be out of date</b>}</p>}
-        <a href="/case-study.html">Case study</a>
-        <a href="https://github.com/Zeref538/hangin" aria-label="Source on GitHub"><GitHubIcon /> <span>Source</span></a>
-        <ThemeButton />
-      </nav>
+      <Nav stamp={data && fmtTime(data.generated_at)} late={ageH > 8 && Math.round(ageH)} ready={!!data} />
 
       <header className="hero">
         <Wind kmh={wind} />
@@ -195,7 +209,7 @@ export default function App() {
       {!data && <section className="mapsection" aria-hidden="true"><div className="mapbox full" /></section>}
       {data && <main>
       {/* full-bleed live map */}
-      <section className="mapsection" aria-label="Live air quality map">
+      <section className="mapsection" id="map" aria-label="Live air quality map">
         <CityMap cities={data.cities} grid={data.grid ?? []} activeId={city.id}
                  onPick={pick} follow={followMap} full
                  userLoc={typeof userLoc === "object" ? userLoc : null} />

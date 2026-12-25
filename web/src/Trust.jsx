@@ -84,7 +84,7 @@ export function Trust({ data }) {
   const loose = (data.live?.horizons ?? []).filter((h) => h.n >= 100 && h.band_coverage_pct < 70);
   const [from, to] = wf.test_period.split("..");
   return (
-    <section className="sec trust">
+    <section className="sec trust" id="trust">
       <div className="sechead">
         <h2>Can you trust these predictions?</h2>
         <span className={`mode ${expert ? "second" : ""}`} role="tablist" aria-label="Explanation level">
