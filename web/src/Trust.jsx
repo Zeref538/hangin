@@ -80,6 +80,8 @@ export function Trust({ data }) {
   const h1 = wf.horizons.find((h) => h.horizon_h === 1);
   const h12 = wf.horizons.find((h) => h.horizon_h === 12);
   const covs = data.intervals.horizons.map((h) => h.coverage_pct);
+  // where the live record breaks the promise the hidden year made
+  const loose = (data.live?.horizons ?? []).filter((h) => h.n >= 100 && h.band_coverage_pct < 70);
   const [from, to] = wf.test_period.split("..");
   return (
     <section className="sec trust">
@@ -107,7 +109,10 @@ export function Trust({ data }) {
           <p>
             The shaded band on the chart is the range we're 80% sure about. On that
             hidden year, reality landed inside it <b>{Math.min(...covs)} to {Math.max(...covs)}%</b> of
-            the time, so the band means what it says.
+            the time.{" "}
+            {loose.length === 0 ? "Live forecasts are keeping that promise so far."
+              : <>Live forecasts are less tidy: {loose.map((h) => <span key={h.horizon_h}>the {h.horizon_h}-hour range has held
+                only <b>{h.band_coverage_pct}%</b> of the time ({h.n} graded), so read it as too narrow. </span>)}</>}
           </p>
           <p>
             We retrain every month. We learned the hard way: a model trained once on

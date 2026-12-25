@@ -33,7 +33,9 @@ const tense = (p, city) => {
   if (p.h === 0) return ["was", `At the last check, ${fmtTime(p.time)}, ${agoLabel(p.time)}.`];
   if (p.kind === "measured") return ["was", `Measured ${fmtTime(p.time)}.`];
   const f = upcoming(city).find((u) => u.horizon_h === p.horizon_h);
-  const range = p.low != null ? ` We're 80% sure it lands between ${p.low} and ${p.high} µg/m³.` : "";
+  // the 1-hour range holds far less often than 80% on live forecasts (see the scorecard), so it makes no promise
+  const range = p.low == null ? "" : p.horizon_h === 1 ? ` Our range is ${p.low} to ${p.high} µg/m³, but this one is often too narrow.`
+    : ` We're 80% sure it lands between ${p.low} and ${p.high} µg/m³.`;
   return f
     ? ["should be", `${horizonLabel(f.left)}, ${fmtTime(p.time)}.${range}`]
     : ["should have been", `Our prediction for ${fmtTime(p.time)}. That hour has passed, and no newer reading is in yet.`];
