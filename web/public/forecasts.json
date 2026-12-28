@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T03:32:13Z",
+ "generated_at": "2026-12-28T04:32:09Z",
  "cities": [
   {
    "id": "manila",
@@ -8,30 +8,26 @@
    "lon": 120.98,
    "featured": true,
    "pollutants": {
-    "pm10": 12.5,
-    "nitrogen_dioxide": 4.6,
-    "ozone": 102.0,
-    "sulphur_dioxide": 6.8,
-    "carbon_monoxide": 425.0
+    "pm10": 11.0,
+    "nitrogen_dioxide": 3.5,
+    "ozone": 106.0,
+    "sulphur_dioxide": 5.9,
+    "carbon_monoxide": 417.0
    },
    "weather": {
-    "temperature_2m": 29.3,
-    "relative_humidity_2m": 65.0,
-    "wind_speed_10m": 7.7,
-    "precipitation": 0.6
+    "temperature_2m": 30.3,
+    "relative_humidity_2m": 63.0,
+    "wind_speed_10m": 9.8,
+    "precipitation": 1.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 10.5,
-    "aqi": 54,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 9.3,
+    "aqi": 51,
     "category": "Moderate",
     "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 9.2
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 9.7
@@ -219,42 +215,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 10.5
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 9.3
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 9.6,
-     "low": 8.8,
-     "high": 10.9,
-     "aqi": 52,
-     "category": "Moderate",
-     "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
-    },
-    {
-     "horizon_h": 6,
-     "pm2_5": 8.3,
-     "low": 5.5,
-     "high": 12.6,
+     "pm2_5": 8.2,
+     "low": 7.5,
+     "high": 9.3,
      "aqi": 46,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
+     "horizon_h": 6,
+     "pm2_5": 8.4,
+     "low": 5.2,
+     "high": 11.7,
+     "aqi": 47,
+     "category": "Good",
+     "advice": "Air quality is good. Enjoy outdoor activity."
+    },
+    {
      "horizon_h": 12,
-     "pm2_5": 11.4,
-     "low": 6.6,
-     "high": 18.5,
+     "pm2_5": 11.0,
+     "low": 6.2,
+     "high": 16.2,
      "aqi": 55,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 10.3,
-     "low": 6.3,
-     "high": 15.0,
-     "aqi": 53,
+     "pm2_5": 10.5,
+     "low": 6.1,
+     "high": 14.0,
+     "aqi": 54,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     }
@@ -267,30 +267,26 @@
    "lon": 121.05,
    "featured": true,
    "pollutants": {
-    "pm10": 4.3,
-    "nitrogen_dioxide": 2.0,
+    "pm10": 3.8,
+    "nitrogen_dioxide": 1.6,
     "ozone": 74.0,
-    "sulphur_dioxide": 3.5,
-    "carbon_monoxide": 285.0
+    "sulphur_dioxide": 3.3,
+    "carbon_monoxide": 275.0
    },
    "weather": {
-    "temperature_2m": 29.4,
-    "relative_humidity_2m": 65.0,
-    "wind_speed_10m": 10.1,
-    "precipitation": 0.5
+    "temperature_2m": 30.6,
+    "relative_humidity_2m": 59.0,
+    "wind_speed_10m": 12.7,
+    "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.5,
-    "aqi": 19,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.1,
+    "aqi": 17,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 2.7
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 2.2
@@ -478,33 +474,37 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.5
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.1
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 2.9,
-     "low": 2.6,
-     "high": 3.9,
-     "aqi": 16,
+     "pm2_5": 3.0,
+     "low": 2.5,
+     "high": 3.5,
+     "aqi": 17,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.0,
-     "low": 2.3,
-     "high": 5.8,
-     "aqi": 22,
+     "pm2_5": 4.5,
+     "low": 3.0,
+     "high": 6.4,
+     "aqi": 25,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.2,
-     "low": 2.6,
+     "pm2_5": 4.5,
+     "low": 2.3,
      "high": 8.6,
-     "aqi": 29,
+     "aqi": 25,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
@@ -512,7 +512,7 @@
      "horizon_h": 24,
      "pm2_5": 4.2,
      "low": 1.9,
-     "high": 8.0,
+     "high": 7.5,
      "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -526,30 +526,26 @@
    "lon": 123.9,
    "featured": true,
    "pollutants": {
-    "pm10": 7.0,
+    "pm10": 7.6,
     "nitrogen_dioxide": 1.1,
-    "ozone": 63.0,
-    "sulphur_dioxide": 2.1,
-    "carbon_monoxide": 141.0
+    "ozone": 68.0,
+    "sulphur_dioxide": 2.2,
+    "carbon_monoxide": 143.0
    },
    "weather": {
-    "temperature_2m": 29.0,
+    "temperature_2m": 29.2,
     "relative_humidity_2m": 72.0,
-    "wind_speed_10m": 13.8,
-    "precipitation": 0.2
+    "wind_speed_10m": 14.5,
+    "precipitation": 0.1
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 5.0,
-    "aqi": 28,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 5.5,
+    "aqi": 31,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 5.0
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 5.3
@@ -737,42 +733,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 5.0
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 5.5
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 5.3,
-     "low": 5.1,
-     "high": 5.8,
-     "aqi": 29,
+     "pm2_5": 5.6,
+     "low": 5.5,
+     "high": 6.2,
+     "aqi": 31,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.9,
-     "low": 3.1,
-     "high": 6.8,
-     "aqi": 27,
+     "pm2_5": 5.3,
+     "low": 3.3,
+     "high": 7.0,
+     "aqi": 29,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 4.8,
+     "pm2_5": 4.4,
      "low": 2.3,
-     "high": 8.0,
-     "aqi": 26,
+     "high": 7.8,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.2,
-     "low": 2.1,
-     "high": 8.0,
-     "aqi": 29,
+     "pm2_5": 6.0,
+     "low": 2.6,
+     "high": 8.7,
+     "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -785,30 +785,26 @@
    "lon": 125.46,
    "featured": true,
    "pollutants": {
-    "pm10": 4.2,
-    "nitrogen_dioxide": 1.3,
-    "ozone": 70.0,
-    "sulphur_dioxide": 2.1,
-    "carbon_monoxide": 132.0
+    "pm10": 4.6,
+    "nitrogen_dioxide": 1.1,
+    "ozone": 76.0,
+    "sulphur_dioxide": 2.2,
+    "carbon_monoxide": 130.0
    },
    "weather": {
-    "temperature_2m": 29.1,
-    "relative_humidity_2m": 71.0,
+    "temperature_2m": 29.3,
+    "relative_humidity_2m": 73.0,
     "wind_speed_10m": 8.5,
-    "precipitation": 0.5
+    "precipitation": 0.6
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.2,
-    "aqi": 18,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.6,
+    "aqi": 20,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 2.7
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 3.1
@@ -996,42 +992,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.2
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.6
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 2.8,
-     "low": 2.3,
-     "high": 3.5,
-     "aqi": 16,
+     "pm2_5": 3.9,
+     "low": 3.5,
+     "high": 4.4,
+     "aqi": 22,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.3,
-     "low": 2.0,
-     "high": 6.0,
-     "aqi": 24,
+     "pm2_5": 6.0,
+     "low": 3.5,
+     "high": 7.7,
+     "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 6.5,
-     "low": 3.0,
-     "high": 10.1,
-     "aqi": 36,
+     "pm2_5": 6.1,
+     "low": 2.9,
+     "high": 10.0,
+     "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 3.2,
-     "low": 1.4,
-     "high": 6.4,
-     "aqi": 18,
+     "pm2_5": 3.7,
+     "low": 1.8,
+     "high": 7.1,
+     "aqi": 21,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -1044,30 +1044,26 @@
    "lon": 120.6,
    "featured": true,
    "pollutants": {
-    "pm10": 1.0,
-    "nitrogen_dioxide": 0.6,
-    "ozone": 81.0,
+    "pm10": 0.8,
+    "nitrogen_dioxide": 0.4,
+    "ozone": 83.0,
     "sulphur_dioxide": 1.0,
-    "carbon_monoxide": 165.0
+    "carbon_monoxide": 169.0
    },
    "weather": {
-    "temperature_2m": 22.4,
-    "relative_humidity_2m": 63.0,
-    "wind_speed_10m": 1.9,
-    "precipitation": 0.0
+    "temperature_2m": 21.7,
+    "relative_humidity_2m": 68.0,
+    "wind_speed_10m": 3.6,
+    "precipitation": 0.1
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 0.9,
-    "aqi": 5,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 0.7,
+    "aqi": 4,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 2.9
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 2.9
@@ -1255,6 +1251,10 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 0.9
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 0.7
     }
    ],
    "forecast": [
@@ -1269,27 +1269,27 @@
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.0,
-     "low": 2.3,
-     "high": 4.9,
-     "aqi": 17,
+     "pm2_5": 4.1,
+     "low": 2.9,
+     "high": 5.9,
+     "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 9.2,
-     "low": 4.9,
-     "high": 14.9,
-     "aqi": 51,
-     "category": "Moderate",
-     "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
+     "pm2_5": 7.8,
+     "low": 4.4,
+     "high": 14.0,
+     "aqi": 43,
+     "category": "Good",
+     "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
      "pm2_5": 2.4,
-     "low": 0.0,
-     "high": 5.7,
+     "low": 0.2,
+     "high": 5.2,
      "aqi": 13,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -1303,30 +1303,26 @@
    "lon": 120.59,
    "featured": false,
    "pollutants": {
-    "pm10": 6.5,
-    "nitrogen_dioxide": 1.4,
-    "ozone": 91.0,
-    "sulphur_dioxide": 1.5,
-    "carbon_monoxide": 200.0
+    "pm10": 6.4,
+    "nitrogen_dioxide": 0.5,
+    "ozone": 95.0,
+    "sulphur_dioxide": 1.3,
+    "carbon_monoxide": 195.0
    },
    "weather": {
-    "temperature_2m": 29.3,
-    "relative_humidity_2m": 58.0,
-    "wind_speed_10m": 10.6,
+    "temperature_2m": 30.0,
+    "relative_humidity_2m": 57.0,
+    "wind_speed_10m": 10.7,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
+    "time": "2026-12-28T12:00",
     "pm2_5": 5.7,
     "aqi": 32,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 7.7
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 6.3
@@ -1514,41 +1510,45 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 5.7
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 5.7
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 5.5,
-     "low": 4.9,
-     "high": 6.0,
-     "aqi": 30,
+     "pm2_5": 5.7,
+     "low": 5.3,
+     "high": 6.3,
+     "aqi": 31,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 6.8,
-     "low": 5.1,
-     "high": 10.9,
-     "aqi": 38,
+     "pm2_5": 8.4,
+     "low": 6.7,
+     "high": 13.9,
+     "aqi": 46,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 13.2,
-     "low": 7.0,
-     "high": 23.7,
-     "aqi": 59,
+     "pm2_5": 15.2,
+     "low": 7.4,
+     "high": 26.6,
+     "aqi": 62,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.2,
+     "pm2_5": 5.3,
      "low": 1.8,
-     "high": 9.3,
+     "high": 9.0,
      "aqi": 29,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -1563,29 +1563,25 @@
    "featured": false,
    "pollutants": {
     "pm10": 3.9,
-    "nitrogen_dioxide": 0.9,
-    "ozone": 53.0,
+    "nitrogen_dioxide": 0.7,
+    "ozone": 54.0,
     "sulphur_dioxide": 1.5,
-    "carbon_monoxide": 135.0
+    "carbon_monoxide": 133.0
    },
    "weather": {
-    "temperature_2m": 32.9,
-    "relative_humidity_2m": 52.0,
-    "wind_speed_10m": 16.1,
+    "temperature_2m": 33.3,
+    "relative_humidity_2m": 51.0,
+    "wind_speed_10m": 19.1,
     "precipitation": 0.1
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.0,
-    "aqi": 17,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 2.9,
+    "aqi": 16,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 3.6
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 3.9
@@ -1773,6 +1769,10 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.0
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 2.9
     }
    ],
    "forecast": [
@@ -1780,35 +1780,35 @@
      "horizon_h": 1,
      "pm2_5": 2.9,
      "low": 2.5,
-     "high": 3.4,
+     "high": 3.2,
      "aqi": 16,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.4,
-     "low": 2.0,
-     "high": 6.0,
-     "aqi": 19,
+     "pm2_5": 3.9,
+     "low": 2.5,
+     "high": 6.1,
+     "aqi": 22,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.1,
-     "low": 2.1,
-     "high": 9.2,
-     "aqi": 28,
+     "pm2_5": 4.6,
+     "low": 1.9,
+     "high": 8.8,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 3.6,
-     "low": 1.4,
+     "pm2_5": 3.8,
+     "low": 1.5,
      "high": 6.9,
-     "aqi": 20,
+     "aqi": 21,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -1821,30 +1821,26 @@
    "lon": 121.06,
    "featured": false,
    "pollutants": {
-    "pm10": 5.0,
-    "nitrogen_dioxide": 1.4,
-    "ozone": 87.0,
-    "sulphur_dioxide": 3.1,
-    "carbon_monoxide": 152.0
+    "pm10": 5.5,
+    "nitrogen_dioxide": 1.1,
+    "ozone": 86.0,
+    "sulphur_dioxide": 3.3,
+    "carbon_monoxide": 146.0
    },
    "weather": {
-    "temperature_2m": 30.8,
-    "relative_humidity_2m": 60.0,
-    "wind_speed_10m": 7.2,
-    "precipitation": 0.2
+    "temperature_2m": 31.5,
+    "relative_humidity_2m": 56.0,
+    "wind_speed_10m": 9.8,
+    "precipitation": 0.1
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.5,
-    "aqi": 19,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.9,
+    "aqi": 22,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 5.3
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 5.6
@@ -2032,42 +2028,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.5
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.9
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.7,
-     "low": 3.4,
-     "high": 4.3,
-     "aqi": 20,
-     "category": "Good",
-     "advice": "Air quality is good. Enjoy outdoor activity."
-    },
-    {
-     "horizon_h": 6,
-     "pm2_5": 4.2,
-     "low": 2.6,
-     "high": 5.8,
+     "pm2_5": 4.1,
+     "low": 3.7,
+     "high": 4.6,
      "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
+     "horizon_h": 6,
+     "pm2_5": 4.6,
+     "low": 3.0,
+     "high": 6.6,
+     "aqi": 25,
+     "category": "Good",
+     "advice": "Air quality is good. Enjoy outdoor activity."
+    },
+    {
      "horizon_h": 12,
-     "pm2_5": 5.1,
-     "low": 2.8,
-     "high": 9.3,
-     "aqi": 28,
+     "pm2_5": 5.2,
+     "low": 3.1,
+     "high": 9.7,
+     "aqi": 29,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.5,
-     "low": 2.5,
-     "high": 10.6,
-     "aqi": 31,
+     "pm2_5": 6.0,
+     "low": 2.8,
+     "high": 11.1,
+     "aqi": 33,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -2080,30 +2080,26 @@
    "lon": 125.54,
    "featured": false,
    "pollutants": {
-    "pm10": 3.9,
-    "nitrogen_dioxide": 0.4,
-    "ozone": 51.0,
-    "sulphur_dioxide": 0.8,
-    "carbon_monoxide": 127.0
+    "pm10": 4.0,
+    "nitrogen_dioxide": 0.3,
+    "ozone": 50.0,
+    "sulphur_dioxide": 0.7,
+    "carbon_monoxide": 126.0
    },
    "weather": {
-    "temperature_2m": 29.6,
-    "relative_humidity_2m": 75.0,
-    "wind_speed_10m": 4.5,
-    "precipitation": 0.4
+    "temperature_2m": 27.1,
+    "relative_humidity_2m": 92.0,
+    "wind_speed_10m": 10.1,
+    "precipitation": 2.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 2.9,
-    "aqi": 16,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.0,
+    "aqi": 17,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 3.5
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 3.5
@@ -2291,42 +2287,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 2.9
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.0
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 2.9,
-     "low": 2.5,
-     "high": 3.4,
-     "aqi": 16,
+     "pm2_5": 3.2,
+     "low": 2.7,
+     "high": 3.6,
+     "aqi": 18,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.7,
-     "low": 2.2,
-     "high": 5.8,
-     "aqi": 20,
+     "pm2_5": 4.3,
+     "low": 2.1,
+     "high": 6.4,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.6,
-     "low": 2.6,
-     "high": 9.7,
-     "aqi": 31,
+     "pm2_5": 5.3,
+     "low": 2.1,
+     "high": 9.5,
+     "aqi": 29,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.7,
-     "low": 2.1,
-     "high": 9.1,
-     "aqi": 26,
+     "pm2_5": 4.9,
+     "low": 2.2,
+     "high": 9.8,
+     "aqi": 27,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -2339,30 +2339,26 @@
    "lon": 124.65,
    "featured": false,
    "pollutants": {
-    "pm10": 5.3,
-    "nitrogen_dioxide": 0.9,
-    "ozone": 65.0,
+    "pm10": 5.0,
+    "nitrogen_dioxide": 0.7,
+    "ozone": 66.0,
     "sulphur_dioxide": 1.5,
-    "carbon_monoxide": 158.0
+    "carbon_monoxide": 150.0
    },
    "weather": {
-    "temperature_2m": 31.6,
-    "relative_humidity_2m": 64.0,
-    "wind_speed_10m": 12.2,
+    "temperature_2m": 31.9,
+    "relative_humidity_2m": 61.0,
+    "wind_speed_10m": 11.1,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 4.0,
-    "aqi": 22,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.8,
+    "aqi": 21,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.3
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.0
@@ -2550,41 +2546,45 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 4.0
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.8
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 4.0,
-     "low": 3.6,
-     "high": 4.5,
-     "aqi": 22,
+     "pm2_5": 3.7,
+     "low": 3.4,
+     "high": 4.3,
+     "aqi": 21,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.4,
-     "low": 2.8,
-     "high": 7.4,
-     "aqi": 25,
+     "pm2_5": 5.2,
+     "low": 3.1,
+     "high": 7.9,
+     "aqi": 29,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 7.8,
-     "low": 4.2,
-     "high": 14.1,
-     "aqi": 43,
+     "pm2_5": 7.2,
+     "low": 3.7,
+     "high": 13.8,
+     "aqi": 40,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 6.0,
-     "low": 2.1,
-     "high": 8.9,
+     "pm2_5": 5.9,
+     "low": 2.2,
+     "high": 8.8,
      "aqi": 33,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -2598,30 +2598,26 @@
    "lon": 124.25,
    "featured": false,
    "pollutants": {
-    "pm10": 7.3,
-    "nitrogen_dioxide": 1.2,
+    "pm10": 6.7,
+    "nitrogen_dioxide": 0.8,
     "ozone": 90.0,
-    "sulphur_dioxide": 1.2,
-    "carbon_monoxide": 143.0
+    "sulphur_dioxide": 1.1,
+    "carbon_monoxide": 140.0
    },
    "weather": {
-    "temperature_2m": 31.8,
-    "relative_humidity_2m": 65.0,
-    "wind_speed_10m": 12.2,
+    "temperature_2m": 32.6,
+    "relative_humidity_2m": 63.0,
+    "wind_speed_10m": 9.4,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 5.8,
-    "aqi": 32,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 5.3,
+    "aqi": 29,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.0
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.1
@@ -2809,42 +2805,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 5.8
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 5.3
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 5.3,
-     "low": 5.0,
-     "high": 5.9,
-     "aqi": 30,
+     "pm2_5": 5.0,
+     "low": 4.8,
+     "high": 5.6,
+     "aqi": 28,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 5.4,
-     "low": 4.7,
-     "high": 9.7,
-     "aqi": 30,
+     "pm2_5": 6.2,
+     "low": 5.2,
+     "high": 10.2,
+     "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 13.0,
-     "low": 6.3,
-     "high": 22.3,
+     "pm2_5": 13.1,
+     "low": 6.9,
+     "high": 22.8,
      "aqi": 58,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 7.5,
-     "low": 2.5,
-     "high": 10.8,
-     "aqi": 42,
+     "pm2_5": 6.6,
+     "low": 2.2,
+     "high": 10.2,
+     "aqi": 37,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -2857,30 +2857,26 @@
    "lon": 120.33,
    "featured": false,
    "pollutants": {
-    "pm10": 9.9,
-    "nitrogen_dioxide": 2.3,
-    "ozone": 102.0,
-    "sulphur_dioxide": 3.6,
-    "carbon_monoxide": 197.0
+    "pm10": 8.5,
+    "nitrogen_dioxide": 1.3,
+    "ozone": 105.0,
+    "sulphur_dioxide": 3.1,
+    "carbon_monoxide": 200.0
    },
    "weather": {
-    "temperature_2m": 28.8,
-    "relative_humidity_2m": 58.0,
-    "wind_speed_10m": 5.9,
+    "temperature_2m": 28.5,
+    "relative_humidity_2m": 63.0,
+    "wind_speed_10m": 11.0,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 8.8,
-    "aqi": 49,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 7.5,
+    "aqi": 42,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 7.9
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 7.1
@@ -3068,42 +3064,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 8.8
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 7.5
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 7.6,
-     "low": 7.2,
-     "high": 8.6,
-     "aqi": 42,
+     "pm2_5": 6.6,
+     "low": 6.3,
+     "high": 7.5,
+     "aqi": 37,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 7.0,
-     "low": 6.3,
-     "high": 17.0,
-     "aqi": 39,
+     "pm2_5": 7.8,
+     "low": 5.6,
+     "high": 17.2,
+     "aqi": 43,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 19.5,
-     "low": 7.8,
-     "high": 32.8,
-     "aqi": 70,
+     "pm2_5": 18.3,
+     "low": 7.4,
+     "high": 33.0,
+     "aqi": 68,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 8.0,
-     "low": 3.5,
-     "high": 15.0,
-     "aqi": 44,
+     "pm2_5": 8.4,
+     "low": 3.4,
+     "high": 14.7,
+     "aqi": 47,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -3116,30 +3116,26 @@
    "lon": 123.31,
    "featured": false,
    "pollutants": {
-    "pm10": 4.6,
-    "nitrogen_dioxide": 0.5,
-    "ozone": 56.0,
+    "pm10": 5.0,
+    "nitrogen_dioxide": 0.4,
+    "ozone": 59.0,
     "sulphur_dioxide": 1.3,
-    "carbon_monoxide": 129.0
+    "carbon_monoxide": 130.0
    },
    "weather": {
-    "temperature_2m": 28.8,
-    "relative_humidity_2m": 80.0,
-    "wind_speed_10m": 13.7,
+    "temperature_2m": 29.4,
+    "relative_humidity_2m": 76.0,
+    "wind_speed_10m": 13.0,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.1,
-    "aqi": 17,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.4,
+    "aqi": 19,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.5
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.6
@@ -3327,41 +3323,45 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.1
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.4
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.4,
-     "low": 3.0,
-     "high": 3.9,
-     "aqi": 19,
+     "pm2_5": 3.6,
+     "low": 3.3,
+     "high": 4.0,
+     "aqi": 20,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.8,
-     "low": 2.1,
-     "high": 5.8,
-     "aqi": 21,
+     "pm2_5": 4.0,
+     "low": 2.5,
+     "high": 6.0,
+     "aqi": 22,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 4.7,
-     "low": 2.4,
-     "high": 7.6,
-     "aqi": 26,
+     "pm2_5": 4.2,
+     "low": 2.2,
+     "high": 7.4,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.4,
+     "pm2_5": 4.3,
      "low": 2.0,
-     "high": 7.3,
+     "high": 7.4,
      "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -3375,30 +3375,26 @@
    "lon": 125.17,
    "featured": false,
    "pollutants": {
-    "pm10": 6.2,
-    "nitrogen_dioxide": 1.1,
-    "ozone": 76.0,
-    "sulphur_dioxide": 1.6,
-    "carbon_monoxide": 136.0
+    "pm10": 6.6,
+    "nitrogen_dioxide": 0.8,
+    "ozone": 80.0,
+    "sulphur_dioxide": 1.4,
+    "carbon_monoxide": 137.0
    },
    "weather": {
-    "temperature_2m": 34.7,
-    "relative_humidity_2m": 47.0,
+    "temperature_2m": 35.5,
+    "relative_humidity_2m": 44.0,
     "wind_speed_10m": 15.5,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 4.8,
-    "aqi": 27,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 5.1,
+    "aqi": 28,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 5.0
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 6.0
@@ -3586,41 +3582,45 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 4.8
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 5.1
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 5.0,
-     "low": 4.6,
-     "high": 5.3,
-     "aqi": 28,
+     "pm2_5": 5.3,
+     "low": 5.0,
+     "high": 5.7,
+     "aqi": 30,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 5.9,
-     "low": 4.4,
-     "high": 8.6,
-     "aqi": 33,
+     "pm2_5": 6.6,
+     "low": 4.8,
+     "high": 8.9,
+     "aqi": 37,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
      "pm2_5": 8.5,
-     "low": 5.2,
-     "high": 14.4,
+     "low": 5.5,
+     "high": 14.9,
      "aqi": 47,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.7,
-     "low": 1.9,
-     "high": 9.2,
+     "pm2_5": 5.6,
+     "low": 1.7,
+     "high": 9.0,
      "aqi": 31,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -3634,30 +3634,26 @@
    "lon": 124.24,
    "featured": false,
    "pollutants": {
-    "pm10": 9.4,
-    "nitrogen_dioxide": 1.4,
-    "ozone": 88.0,
-    "sulphur_dioxide": 2.6,
-    "carbon_monoxide": 154.0
+    "pm10": 9.5,
+    "nitrogen_dioxide": 1.1,
+    "ozone": 89.0,
+    "sulphur_dioxide": 2.4,
+    "carbon_monoxide": 148.0
    },
    "weather": {
-    "temperature_2m": 29.1,
-    "relative_humidity_2m": 78.0,
-    "wind_speed_10m": 8.2,
-    "precipitation": 0.1
+    "temperature_2m": 28.9,
+    "relative_humidity_2m": 82.0,
+    "wind_speed_10m": 8.0,
+    "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 7.5,
-    "aqi": 42,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 7.4,
+    "aqi": 41,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.2
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.1
@@ -3845,42 +3841,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 7.5
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 7.4
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 7.5,
+     "pm2_5": 7.3,
      "low": 6.8,
-     "high": 8.1,
-     "aqi": 42,
+     "high": 7.8,
+     "aqi": 40,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 7.6,
-     "low": 4.9,
-     "high": 10.8,
-     "aqi": 42,
+     "pm2_5": 7.3,
+     "low": 4.8,
+     "high": 10.7,
+     "aqi": 41,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 8.3,
-     "low": 5.2,
-     "high": 12.5,
-     "aqi": 46,
+     "pm2_5": 8.4,
+     "low": 5.1,
+     "high": 12.4,
+     "aqi": 47,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 7.6,
+     "pm2_5": 7.9,
      "low": 3.3,
-     "high": 12.2,
-     "aqi": 42,
+     "high": 12.6,
+     "aqi": 44,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -3893,30 +3893,26 @@
    "lon": 122.56,
    "featured": false,
    "pollutants": {
-    "pm10": 3.4,
-    "nitrogen_dioxide": 0.6,
-    "ozone": 52.0,
+    "pm10": 3.3,
+    "nitrogen_dioxide": 0.5,
+    "ozone": 53.0,
     "sulphur_dioxide": 1.2,
-    "carbon_monoxide": 129.0
+    "carbon_monoxide": 127.0
    },
    "weather": {
-    "temperature_2m": 32.1,
-    "relative_humidity_2m": 57.0,
-    "wind_speed_10m": 21.0,
+    "temperature_2m": 32.7,
+    "relative_humidity_2m": 54.0,
+    "wind_speed_10m": 21.4,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
+    "time": "2026-12-28T12:00",
     "pm2_5": 2.6,
     "aqi": 14,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 3.2
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 3.5
@@ -4104,42 +4100,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 2.6
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 2.6
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 2.5,
-     "low": 2.2,
+     "pm2_5": 2.7,
+     "low": 2.3,
      "high": 3.1,
-     "aqi": 14,
+     "aqi": 15,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.6,
-     "low": 2.0,
-     "high": 5.5,
-     "aqi": 20,
+     "pm2_5": 4.2,
+     "low": 2.5,
+     "high": 5.9,
+     "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.1,
-     "low": 2.2,
-     "high": 8.9,
-     "aqi": 28,
+     "pm2_5": 4.7,
+     "low": 1.9,
+     "high": 9.1,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.5,
-     "low": 2.4,
-     "high": 8.1,
-     "aqi": 25,
+     "pm2_5": 4.4,
+     "low": 2.2,
+     "high": 7.8,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -4152,30 +4152,26 @@
    "lon": 120.59,
    "featured": false,
    "pollutants": {
-    "pm10": 11.8,
-    "nitrogen_dioxide": 0.6,
-    "ozone": 83.0,
+    "pm10": 12.5,
+    "nitrogen_dioxide": 0.5,
+    "ozone": 84.0,
     "sulphur_dioxide": 0.5,
-    "carbon_monoxide": 160.0
+    "carbon_monoxide": 158.0
    },
    "weather": {
-    "temperature_2m": 29.6,
-    "relative_humidity_2m": 57.0,
-    "wind_speed_10m": 7.2,
+    "temperature_2m": 30.5,
+    "relative_humidity_2m": 54.0,
+    "wind_speed_10m": 9.1,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 7.1,
-    "aqi": 39,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 7.5,
+    "aqi": 42,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 8.4
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 8.8
@@ -4363,42 +4359,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 7.1
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 7.5
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 7.3,
-     "low": 7.0,
-     "high": 7.8,
-     "aqi": 41,
+     "pm2_5": 7.7,
+     "low": 7.4,
+     "high": 8.2,
+     "aqi": 43,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 6.9,
-     "low": 5.3,
-     "high": 9.5,
-     "aqi": 39,
+     "pm2_5": 7.4,
+     "low": 5.6,
+     "high": 10.0,
+     "aqi": 41,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 8.2,
-     "low": 5.6,
-     "high": 11.8,
-     "aqi": 46,
+     "pm2_5": 8.6,
+     "low": 5.4,
+     "high": 12.1,
+     "aqi": 48,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 7.0,
-     "low": 4.0,
-     "high": 10.3,
-     "aqi": 39,
+     "pm2_5": 7.7,
+     "low": 4.3,
+     "high": 12.3,
+     "aqi": 43,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -4411,30 +4411,26 @@
    "lon": 123.74,
    "featured": false,
    "pollutants": {
-    "pm10": 5.3,
-    "nitrogen_dioxide": 0.4,
+    "pm10": 5.5,
+    "nitrogen_dioxide": 0.3,
     "ozone": 51.0,
-    "sulphur_dioxide": 1.9,
-    "carbon_monoxide": 124.0
+    "sulphur_dioxide": 1.8,
+    "carbon_monoxide": 123.0
    },
    "weather": {
-    "temperature_2m": 28.6,
-    "relative_humidity_2m": 74.0,
-    "wind_speed_10m": 20.2,
+    "temperature_2m": 28.8,
+    "relative_humidity_2m": 73.0,
+    "wind_speed_10m": 19.7,
     "precipitation": 0.1
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.5,
-    "aqi": 19,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.6,
+    "aqi": 20,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.6
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.7
@@ -4622,31 +4618,35 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.5
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.6
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.4,
-     "low": 3.0,
-     "high": 3.9,
-     "aqi": 19,
+     "pm2_5": 3.7,
+     "low": 3.4,
+     "high": 4.2,
+     "aqi": 21,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.1,
-     "low": 2.7,
-     "high": 6.4,
-     "aqi": 23,
+     "pm2_5": 4.9,
+     "low": 3.3,
+     "high": 7.6,
+     "aqi": 27,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.9,
-     "low": 2.7,
+     "pm2_5": 6.0,
+     "low": 2.8,
      "high": 10.8,
      "aqi": 33,
      "category": "Good",
@@ -4654,10 +4654,10 @@
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.9,
-     "low": 2.0,
+     "pm2_5": 4.7,
+     "low": 2.3,
      "high": 9.5,
-     "aqi": 27,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -4670,30 +4670,26 @@
    "lon": 121.62,
    "featured": false,
    "pollutants": {
-    "pm10": 5.3,
-    "nitrogen_dioxide": 2.2,
-    "ozone": 85.0,
-    "sulphur_dioxide": 4.9,
-    "carbon_monoxide": 146.0
+    "pm10": 6.2,
+    "nitrogen_dioxide": 2.1,
+    "ozone": 86.0,
+    "sulphur_dioxide": 5.5,
+    "carbon_monoxide": 142.0
    },
    "weather": {
-    "temperature_2m": 28.4,
-    "relative_humidity_2m": 75.0,
-    "wind_speed_10m": 16.1,
-    "precipitation": 0.2
+    "temperature_2m": 29.2,
+    "relative_humidity_2m": 71.0,
+    "wind_speed_10m": 16.8,
+    "precipitation": 0.4
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.9,
-    "aqi": 22,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 4.5,
+    "aqi": 25,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 3.8
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.0
@@ -4881,42 +4877,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.9
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 4.5
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 4.2,
-     "low": 3.7,
-     "high": 4.9,
-     "aqi": 23,
+     "pm2_5": 4.7,
+     "low": 4.3,
+     "high": 5.5,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.2,
-     "low": 2.6,
-     "high": 6.3,
-     "aqi": 23,
+     "pm2_5": 4.6,
+     "low": 2.8,
+     "high": 7.3,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 4.9,
+     "pm2_5": 4.7,
      "low": 2.5,
-     "high": 8.5,
-     "aqi": 27,
+     "high": 8.6,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.7,
-     "low": 1.9,
-     "high": 8.9,
-     "aqi": 26,
+     "pm2_5": 5.0,
+     "low": 2.1,
+     "high": 9.7,
+     "aqi": 28,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -4929,30 +4929,26 @@
    "lon": 123.19,
    "featured": false,
    "pollutants": {
-    "pm10": 4.7,
-    "nitrogen_dioxide": 0.4,
+    "pm10": 4.6,
+    "nitrogen_dioxide": 0.2,
     "ozone": 52.0,
-    "sulphur_dioxide": 1.1,
-    "carbon_monoxide": 132.0
+    "sulphur_dioxide": 1.0,
+    "carbon_monoxide": 124.0
    },
    "weather": {
-    "temperature_2m": 31.1,
-    "relative_humidity_2m": 59.0,
-    "wind_speed_10m": 5.6,
-    "precipitation": 0.1
+    "temperature_2m": 31.6,
+    "relative_humidity_2m": 57.0,
+    "wind_speed_10m": 8.4,
+    "precipitation": 0.3
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.4,
-    "aqi": 19,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.2,
+    "aqi": 18,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 3.6
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 3.7
@@ -5140,42 +5136,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.4
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.2
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
      "pm2_5": 3.1,
-     "low": 2.9,
-     "high": 3.7,
+     "low": 2.8,
+     "high": 3.6,
      "aqi": 17,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.0,
-     "low": 2.7,
-     "high": 7.0,
-     "aqi": 22,
+     "pm2_5": 4.6,
+     "low": 2.9,
+     "high": 7.5,
+     "aqi": 26,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
      "pm2_5": 6.1,
-     "low": 3.2,
-     "high": 10.7,
+     "low": 3.0,
+     "high": 11.1,
      "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 3.7,
-     "low": 1.5,
-     "high": 7.9,
-     "aqi": 21,
+     "pm2_5": 3.4,
+     "low": 1.4,
+     "high": 7.4,
+     "aqi": 19,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -5188,30 +5188,26 @@
    "lon": 120.28,
    "featured": false,
    "pollutants": {
-    "pm10": 9.7,
-    "nitrogen_dioxide": 3.3,
-    "ozone": 99.0,
-    "sulphur_dioxide": 4.4,
-    "carbon_monoxide": 195.0
+    "pm10": 9.8,
+    "nitrogen_dioxide": 2.8,
+    "ozone": 105.0,
+    "sulphur_dioxide": 4.2,
+    "carbon_monoxide": 186.0
    },
    "weather": {
-    "temperature_2m": 31.4,
-    "relative_humidity_2m": 55.0,
-    "wind_speed_10m": 23.6,
+    "temperature_2m": 31.2,
+    "relative_humidity_2m": 56.0,
+    "wind_speed_10m": 21.2,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 8.1,
-    "aqi": 45,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 8.4,
+    "aqi": 47,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 11.8
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 12.4
@@ -5399,42 +5395,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 8.1
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 8.4
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 8.5,
-     "low": 7.8,
-     "high": 9.6,
+     "pm2_5": 8.4,
+     "low": 8.0,
+     "high": 9.3,
      "aqi": 47,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 7.7,
-     "low": 5.7,
-     "high": 11.9,
-     "aqi": 43,
+     "pm2_5": 8.5,
+     "low": 5.9,
+     "high": 11.8,
+     "aqi": 47,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 9.9,
-     "low": 5.9,
-     "high": 16.4,
+     "pm2_5": 9.7,
+     "low": 5.8,
+     "high": 16.1,
      "aqi": 52,
      "category": "Moderate",
      "advice": "Acceptable. Unusually sensitive people should watch for symptoms."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 8.1,
+     "pm2_5": 7.9,
      "low": 4.4,
-     "high": 12.2,
-     "aqi": 45,
+     "high": 13.1,
+     "aqi": 44,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -5447,30 +5447,26 @@
    "lon": 118.74,
    "featured": false,
    "pollutants": {
-    "pm10": 7.9,
+    "pm10": 8.2,
     "nitrogen_dioxide": 0.6,
-    "ozone": 67.0,
+    "ozone": 68.0,
     "sulphur_dioxide": 1.9,
-    "carbon_monoxide": 141.0
+    "carbon_monoxide": 139.0
    },
    "weather": {
-    "temperature_2m": 28.7,
-    "relative_humidity_2m": 73.0,
+    "temperature_2m": 28.8,
+    "relative_humidity_2m": 74.0,
     "wind_speed_10m": 13.2,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 5.2,
-    "aqi": 29,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 5.4,
+    "aqi": 30,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 5.3
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 5.5
@@ -5658,42 +5654,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 5.2
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 5.4
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 5.4,
-     "low": 5.0,
-     "high": 5.7,
-     "aqi": 30,
+     "pm2_5": 5.6,
+     "low": 5.2,
+     "high": 6.0,
+     "aqi": 31,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 5.3,
-     "low": 3.8,
-     "high": 7.7,
-     "aqi": 30,
+     "pm2_5": 5.5,
+     "low": 3.9,
+     "high": 8.0,
+     "aqi": 31,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.4,
-     "low": 3.0,
-     "high": 9.0,
-     "aqi": 30,
+     "pm2_5": 5.0,
+     "low": 2.8,
+     "high": 8.7,
+     "aqi": 28,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.6,
-     "low": 1.9,
+     "pm2_5": 4.8,
+     "low": 2.0,
      "high": 7.9,
-     "aqi": 26,
+     "aqi": 27,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -5706,30 +5706,26 @@
    "lon": 122.75,
    "featured": false,
    "pollutants": {
-    "pm10": 3.3,
-    "nitrogen_dioxide": 0.4,
-    "ozone": 50.0,
+    "pm10": 3.5,
+    "nitrogen_dioxide": 0.3,
+    "ozone": 51.0,
     "sulphur_dioxide": 0.8,
     "carbon_monoxide": 123.0
    },
    "weather": {
-    "temperature_2m": 28.6,
+    "temperature_2m": 28.7,
     "relative_humidity_2m": 75.0,
-    "wind_speed_10m": 17.9,
+    "wind_speed_10m": 16.7,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 2.3,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 2.4,
     "aqi": 13,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 3.7
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.0
@@ -5917,41 +5913,45 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 2.3
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 2.4
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 2.4,
-     "low": 2.2,
-     "high": 2.8,
-     "aqi": 13,
+     "pm2_5": 2.6,
+     "low": 2.3,
+     "high": 2.9,
+     "aqi": 14,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 2.9,
-     "low": 1.7,
-     "high": 5.2,
-     "aqi": 16,
+     "pm2_5": 3.3,
+     "low": 2.1,
+     "high": 5.6,
+     "aqi": 19,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 4.2,
+     "pm2_5": 3.9,
      "low": 1.9,
-     "high": 7.2,
-     "aqi": 23,
+     "high": 7.4,
+     "aqi": 22,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.3,
-     "low": 1.9,
-     "high": 8.3,
+     "pm2_5": 4.4,
+     "low": 2.1,
+     "high": 8.1,
      "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -5965,30 +5965,26 @@
    "lon": 125.49,
    "featured": false,
    "pollutants": {
-    "pm10": 5.3,
-    "nitrogen_dioxide": 0.4,
-    "ozone": 52.0,
+    "pm10": 6.3,
+    "nitrogen_dioxide": 0.3,
+    "ozone": 53.0,
     "sulphur_dioxide": 0.8,
     "carbon_monoxide": 123.0
    },
    "weather": {
-    "temperature_2m": 28.1,
-    "relative_humidity_2m": 80.0,
-    "wind_speed_10m": 15.7,
-    "precipitation": 0.7
+    "temperature_2m": 28.6,
+    "relative_humidity_2m": 77.0,
+    "wind_speed_10m": 16.1,
+    "precipitation": 0.5
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.4,
-    "aqi": 19,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 4.0,
+    "aqi": 22,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 5.5
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 5.8
@@ -6176,31 +6172,35 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.4
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 4.0
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.6,
-     "low": 3.3,
-     "high": 4.2,
-     "aqi": 20,
+     "pm2_5": 4.2,
+     "low": 3.8,
+     "high": 4.9,
+     "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.1,
-     "low": 2.3,
-     "high": 5.7,
-     "aqi": 23,
+     "pm2_5": 4.3,
+     "low": 2.7,
+     "high": 6.3,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
      "pm2_5": 4.2,
-     "low": 2.3,
+     "low": 2.5,
      "high": 7.5,
      "aqi": 23,
      "category": "Good",
@@ -6208,10 +6208,10 @@
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.2,
-     "low": 2.5,
-     "high": 10.3,
-     "aqi": 29,
+     "pm2_5": 5.4,
+     "low": 2.7,
+     "high": 10.5,
+     "aqi": 30,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -6224,30 +6224,26 @@
    "lon": 125.0,
    "featured": false,
    "pollutants": {
-    "pm10": 6.6,
+    "pm10": 6.8,
     "nitrogen_dioxide": 0.4,
-    "ozone": 50.0,
+    "ozone": 51.0,
     "sulphur_dioxide": 0.7,
-    "carbon_monoxide": 132.0
+    "carbon_monoxide": 130.0
    },
    "weather": {
-    "temperature_2m": 28.9,
-    "relative_humidity_2m": 75.0,
-    "wind_speed_10m": 9.3,
+    "temperature_2m": 29.1,
+    "relative_humidity_2m": 73.0,
+    "wind_speed_10m": 12.7,
     "precipitation": 0.1
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 4.1,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 4.2,
     "aqi": 23,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.1
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.1
@@ -6435,42 +6431,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 4.1
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 4.2
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.9,
-     "low": 3.5,
-     "high": 4.4,
-     "aqi": 22,
+     "pm2_5": 4.3,
+     "low": 4.0,
+     "high": 4.7,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.1,
-     "low": 2.6,
-     "high": 6.3,
-     "aqi": 23,
+     "pm2_5": 4.8,
+     "low": 3.1,
+     "high": 6.7,
+     "aqi": 27,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.7,
-     "low": 2.7,
-     "high": 8.5,
-     "aqi": 32,
+     "pm2_5": 6.1,
+     "low": 3.0,
+     "high": 9.4,
+     "aqi": 34,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.9,
-     "low": 2.0,
-     "high": 9.3,
-     "aqi": 27,
+     "pm2_5": 5.3,
+     "low": 2.2,
+     "high": 9.6,
+     "aqi": 30,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -6483,30 +6483,26 @@
    "lon": 123.85,
    "featured": false,
    "pollutants": {
-    "pm10": 5.0,
-    "nitrogen_dioxide": 0.5,
-    "ozone": 54.0,
+    "pm10": 4.7,
+    "nitrogen_dioxide": 0.4,
+    "ozone": 55.0,
     "sulphur_dioxide": 0.8,
     "carbon_monoxide": 128.0
    },
    "weather": {
     "temperature_2m": 30.7,
-    "relative_humidity_2m": 64.0,
-    "wind_speed_10m": 9.9,
-    "precipitation": 0.4
+    "relative_humidity_2m": 65.0,
+    "wind_speed_10m": 7.6,
+    "precipitation": 0.5
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.4,
-    "aqi": 19,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.1,
+    "aqi": 17,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 4.1
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 4.1
@@ -6694,42 +6690,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.4
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.1
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.4,
-     "low": 3.1,
-     "high": 3.8,
-     "aqi": 19,
+     "pm2_5": 2.9,
+     "low": 2.7,
+     "high": 3.5,
+     "aqi": 16,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.7,
-     "low": 2.1,
+     "pm2_5": 3.9,
+     "low": 2.0,
      "high": 5.6,
-     "aqi": 20,
+     "aqi": 22,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 4.2,
-     "low": 2.1,
-     "high": 7.3,
-     "aqi": 23,
+     "pm2_5": 3.9,
+     "low": 1.8,
+     "high": 7.0,
+     "aqi": 21,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.3,
+     "pm2_5": 4.1,
      "low": 2.0,
-     "high": 9.3,
-     "aqi": 24,
+     "high": 8.5,
+     "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -6742,30 +6742,26 @@
    "lon": 121.73,
    "featured": false,
    "pollutants": {
-    "pm10": 4.6,
-    "nitrogen_dioxide": 1.8,
-    "ozone": 61.0,
+    "pm10": 4.0,
+    "nitrogen_dioxide": 1.6,
+    "ozone": 63.0,
     "sulphur_dioxide": 1.2,
-    "carbon_monoxide": 168.0
+    "carbon_monoxide": 165.0
    },
    "weather": {
-    "temperature_2m": 24.7,
-    "relative_humidity_2m": 81.0,
-    "wind_speed_10m": 3.8,
-    "precipitation": 0.1
+    "temperature_2m": 25.0,
+    "relative_humidity_2m": 82.0,
+    "wind_speed_10m": 3.0,
+    "precipitation": 0.2
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 3.8,
-    "aqi": 21,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 3.4,
+    "aqi": 19,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 2.9
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 3.0
@@ -6953,42 +6949,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 3.8
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 3.4
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 3.6,
-     "low": 3.1,
-     "high": 4.1,
-     "aqi": 20,
+     "pm2_5": 3.3,
+     "low": 2.9,
+     "high": 3.8,
+     "aqi": 18,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.1,
-     "low": 2.8,
-     "high": 6.8,
+     "pm2_5": 4.2,
+     "low": 2.9,
+     "high": 6.7,
      "aqi": 23,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 7.3,
-     "low": 3.5,
-     "high": 11.9,
-     "aqi": 40,
+     "pm2_5": 6.4,
+     "low": 3.2,
+     "high": 11.2,
+     "aqi": 36,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.1,
-     "low": 1.6,
-     "high": 8.5,
-     "aqi": 28,
+     "pm2_5": 4.8,
+     "low": 1.7,
+     "high": 8.3,
+     "aqi": 27,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -7001,30 +7001,26 @@
    "lon": 120.39,
    "featured": false,
    "pollutants": {
-    "pm10": 3.1,
-    "nitrogen_dioxide": 0.8,
-    "ozone": 84.0,
+    "pm10": 3.6,
+    "nitrogen_dioxide": 0.7,
+    "ozone": 88.0,
     "sulphur_dioxide": 1.0,
-    "carbon_monoxide": 156.0
+    "carbon_monoxide": 158.0
    },
    "weather": {
-    "temperature_2m": 29.4,
-    "relative_humidity_2m": 61.0,
-    "wind_speed_10m": 10.8,
+    "temperature_2m": 29.5,
+    "relative_humidity_2m": 63.0,
+    "wind_speed_10m": 12.4,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
-    "pm2_5": 2.4,
-    "aqi": 13,
+    "time": "2026-12-28T12:00",
+    "pm2_5": 2.7,
+    "aqi": 15,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 2.9
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 2.6
@@ -7212,42 +7208,46 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 2.4
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 2.7
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 2.6,
-     "low": 2.2,
-     "high": 3.0,
-     "aqi": 14,
+     "pm2_5": 2.9,
+     "low": 2.7,
+     "high": 3.4,
+     "aqi": 16,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 3.4,
-     "low": 2.2,
-     "high": 5.5,
-     "aqi": 19,
+     "pm2_5": 4.0,
+     "low": 2.6,
+     "high": 6.5,
+     "aqi": 22,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.5,
-     "low": 2.5,
-     "high": 9.1,
-     "aqi": 30,
+     "pm2_5": 5.7,
+     "low": 2.8,
+     "high": 8.7,
+     "aqi": 32,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 4.0,
-     "low": 1.8,
-     "high": 7.3,
-     "aqi": 22,
+     "pm2_5": 4.3,
+     "low": 2.0,
+     "high": 7.4,
+     "aqi": 24,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     }
@@ -7260,30 +7260,26 @@
    "lon": 122.08,
    "featured": false,
    "pollutants": {
-    "pm10": 5.9,
-    "nitrogen_dioxide": 1.0,
-    "ozone": 78.0,
+    "pm10": 6.0,
+    "nitrogen_dioxide": 0.9,
+    "ozone": 81.0,
     "sulphur_dioxide": 1.6,
     "carbon_monoxide": 129.0
    },
    "weather": {
-    "temperature_2m": 31.0,
-    "relative_humidity_2m": 64.0,
-    "wind_speed_10m": 17.3,
+    "temperature_2m": 31.4,
+    "relative_humidity_2m": 62.0,
+    "wind_speed_10m": 16.2,
     "precipitation": 0.0
    },
    "now": {
-    "time": "2026-12-28T11:00",
+    "time": "2026-12-28T12:00",
     "pm2_5": 4.6,
     "aqi": 26,
     "category": "Good",
     "advice": "Air quality is good. Enjoy outdoor activity."
    },
    "history": [
-    {
-     "time": "2026-12-26T12:00",
-     "pm2_5": 2.5
-    },
     {
      "time": "2026-12-26T13:00",
      "pm2_5": 2.7
@@ -7471,21 +7467,25 @@
     {
      "time": "2026-12-28T11:00",
      "pm2_5": 4.6
+    },
+    {
+     "time": "2026-12-28T12:00",
+     "pm2_5": 4.6
     }
    ],
    "forecast": [
     {
      "horizon_h": 1,
-     "pm2_5": 4.7,
-     "low": 4.4,
-     "high": 5.2,
-     "aqi": 26,
+     "pm2_5": 4.5,
+     "low": 4.2,
+     "high": 5.1,
+     "aqi": 25,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 6,
-     "pm2_5": 4.6,
+     "pm2_5": 4.7,
      "low": 2.9,
      "high": 6.6,
      "aqi": 26,
@@ -7494,18 +7494,18 @@
     },
     {
      "horizon_h": 12,
-     "pm2_5": 5.0,
-     "low": 2.8,
-     "high": 7.8,
-     "aqi": 28,
+     "pm2_5": 4.6,
+     "low": 2.7,
+     "high": 7.5,
+     "aqi": 25,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
     },
     {
      "horizon_h": 24,
-     "pm2_5": 5.5,
-     "low": 2.4,
-     "high": 10.1,
+     "pm2_5": 5.6,
+     "low": 2.5,
+     "high": 9.0,
      "aqi": 31,
      "category": "Good",
      "advice": "Air quality is good. Enjoy outdoor activity."
@@ -7517,182 +7517,182 @@
   {
    "lat": 4.0,
    "lon": 116.0,
-   "pm2_5": 4.6
-  },
-  {
-   "lat": 4.0,
-   "lon": 117.0,
-   "pm2_5": 8.1
-  },
-  {
-   "lat": 4.0,
-   "lon": 118.0,
-   "pm2_5": 7.3
-  },
-  {
-   "lat": 4.0,
-   "lon": 119.0,
    "pm2_5": 4.5
   },
   {
    "lat": 4.0,
-   "lon": 120.0,
-   "pm2_5": 3.9
-  },
-  {
-   "lat": 4.0,
-   "lon": 121.0,
-   "pm2_5": 4.4
-  },
-  {
-   "lat": 4.0,
-   "lon": 122.0,
-   "pm2_5": 3.4
-  },
-  {
-   "lat": 4.0,
-   "lon": 123.0,
-   "pm2_5": 4.5
-  },
-  {
-   "lat": 4.0,
-   "lon": 124.0,
-   "pm2_5": 5.9
-  },
-  {
-   "lat": 4.0,
-   "lon": 125.0,
-   "pm2_5": 4.4
-  },
-  {
-   "lat": 4.0,
-   "lon": 126.0,
-   "pm2_5": 3.5
-  },
-  {
-   "lat": 4.0,
-   "lon": 127.0,
-   "pm2_5": 6.3
-  },
-  {
-   "lat": 5.0,
-   "lon": 116.0,
-   "pm2_5": 7.2
-  },
-  {
-   "lat": 5.0,
    "lon": 117.0,
-   "pm2_5": 6.2
+   "pm2_5": 7.7
   },
   {
-   "lat": 5.0,
+   "lat": 4.0,
    "lon": 118.0,
-   "pm2_5": 6.0
-  },
-  {
-   "lat": 5.0,
-   "lon": 119.0,
-   "pm2_5": 5.6
-  },
-  {
-   "lat": 5.0,
-   "lon": 120.0,
-   "pm2_5": 4.2
-  },
-  {
-   "lat": 5.0,
-   "lon": 121.0,
-   "pm2_5": 3.8
-  },
-  {
-   "lat": 5.0,
-   "lon": 122.0,
-   "pm2_5": 4.3
-  },
-  {
-   "lat": 5.0,
-   "lon": 123.0,
-   "pm2_5": 3.5
-  },
-  {
-   "lat": 5.0,
-   "lon": 124.0,
-   "pm2_5": 3.9
-  },
-  {
-   "lat": 5.0,
-   "lon": 125.0,
-   "pm2_5": 5.5
-  },
-  {
-   "lat": 5.0,
-   "lon": 126.0,
    "pm2_5": 7.1
   },
   {
-   "lat": 5.0,
+   "lat": 4.0,
+   "lon": 119.0,
+   "pm2_5": 4.4
+  },
+  {
+   "lat": 4.0,
+   "lon": 120.0,
+   "pm2_5": 3.8
+  },
+  {
+   "lat": 4.0,
+   "lon": 121.0,
+   "pm2_5": 4.2
+  },
+  {
+   "lat": 4.0,
+   "lon": 122.0,
+   "pm2_5": 3.3
+  },
+  {
+   "lat": 4.0,
+   "lon": 123.0,
+   "pm2_5": 4.4
+  },
+  {
+   "lat": 4.0,
+   "lon": 124.0,
+   "pm2_5": 6.3
+  },
+  {
+   "lat": 4.0,
+   "lon": 125.0,
+   "pm2_5": 4.5
+  },
+  {
+   "lat": 4.0,
+   "lon": 126.0,
+   "pm2_5": 3.7
+  },
+  {
+   "lat": 4.0,
    "lon": 127.0,
-   "pm2_5": 7.2
+   "pm2_5": 6.6
   },
   {
-   "lat": 6.0,
+   "lat": 5.0,
    "lon": 116.0,
-   "pm2_5": 10.0
+   "pm2_5": 6.9
   },
   {
-   "lat": 6.0,
+   "lat": 5.0,
    "lon": 117.0,
    "pm2_5": 5.8
   },
   {
-   "lat": 6.0,
+   "lat": 5.0,
    "lon": 118.0,
+   "pm2_5": 5.0
+  },
+  {
+   "lat": 5.0,
+   "lon": 119.0,
+   "pm2_5": 6.3
+  },
+  {
+   "lat": 5.0,
+   "lon": 120.0,
+   "pm2_5": 4.2
+  },
+  {
+   "lat": 5.0,
+   "lon": 121.0,
+   "pm2_5": 3.6
+  },
+  {
+   "lat": 5.0,
+   "lon": 122.0,
+   "pm2_5": 4.2
+  },
+  {
+   "lat": 5.0,
+   "lon": 123.0,
+   "pm2_5": 3.5
+  },
+  {
+   "lat": 5.0,
+   "lon": 124.0,
+   "pm2_5": 4.0
+  },
+  {
+   "lat": 5.0,
+   "lon": 125.0,
+   "pm2_5": 6.1
+  },
+  {
+   "lat": 5.0,
+   "lon": 126.0,
+   "pm2_5": 7.8
+  },
+  {
+   "lat": 5.0,
+   "lon": 127.0,
+   "pm2_5": 7.3
+  },
+  {
+   "lat": 6.0,
+   "lon": 116.0,
+   "pm2_5": 9.7
+  },
+  {
+   "lat": 6.0,
+   "lon": 117.0,
    "pm2_5": 5.4
   },
   {
    "lat": 6.0,
+   "lon": 118.0,
+   "pm2_5": 5.2
+  },
+  {
+   "lat": 6.0,
    "lon": 119.0,
-   "pm2_5": 8.4
+   "pm2_5": 8.6
   },
   {
    "lat": 6.0,
    "lon": 120.0,
-   "pm2_5": 6.0
+   "pm2_5": 5.9
   },
   {
    "lat": 6.0,
    "lon": 121.0,
-   "pm2_5": 3.8
+   "pm2_5": 3.9
   },
   {
    "lat": 6.0,
    "lon": 122.0,
-   "pm2_5": 4.1
-  },
-  {
-   "lat": 6.0,
-   "lon": 123.0,
-   "pm2_5": 5.1
-  },
-  {
-   "lat": 6.0,
-   "lon": 124.0,
    "pm2_5": 4.2
   },
   {
    "lat": 6.0,
+   "lon": 123.0,
+   "pm2_5": 5.0
+  },
+  {
+   "lat": 6.0,
+   "lon": 124.0,
+   "pm2_5": 4.1
+  },
+  {
+   "lat": 6.0,
    "lon": 125.0,
-   "pm2_5": 4.8
+   "pm2_5": 5.1
   },
   {
    "lat": 6.0,
    "lon": 126.0,
-   "pm2_5": 4.8
+   "pm2_5": 5.5
   },
   {
    "lat": 6.0,
    "lon": 127.0,
-   "pm2_5": 8.2
+   "pm2_5": 8.3
   },
   {
    "lat": 7.0,
@@ -7702,27 +7702,27 @@
   {
    "lat": 7.0,
    "lon": 117.0,
-   "pm2_5": 6.2
+   "pm2_5": 6.3
   },
   {
    "lat": 7.0,
    "lon": 118.0,
-   "pm2_5": 7.7
+   "pm2_5": 7.5
   },
   {
    "lat": 7.0,
    "lon": 119.0,
-   "pm2_5": 7.9
+   "pm2_5": 7.7
   },
   {
    "lat": 7.0,
    "lon": 120.0,
-   "pm2_5": 6.6
+   "pm2_5": 6.5
   },
   {
    "lat": 7.0,
    "lon": 121.0,
-   "pm2_5": 5.0
+   "pm2_5": 5.2
   },
   {
    "lat": 7.0,
@@ -7732,12 +7732,12 @@
   {
    "lat": 7.0,
    "lon": 123.0,
-   "pm2_5": 5.8
+   "pm2_5": 5.9
   },
   {
    "lat": 7.0,
    "lon": 124.0,
-   "pm2_5": 7.7
+   "pm2_5": 8.3
   },
   {
    "lat": 7.0,
@@ -7747,117 +7747,117 @@
   {
    "lat": 7.0,
    "lon": 126.0,
-   "pm2_5": 2.9
+   "pm2_5": 3.0
   },
   {
    "lat": 7.0,
    "lon": 127.0,
-   "pm2_5": 7.9
+   "pm2_5": 7.7
   },
   {
    "lat": 8.0,
    "lon": 116.0,
-   "pm2_5": 6.9
+   "pm2_5": 6.7
   },
   {
    "lat": 8.0,
    "lon": 117.0,
-   "pm2_5": 4.9
+   "pm2_5": 5.4
   },
   {
    "lat": 8.0,
    "lon": 118.0,
-   "pm2_5": 7.9
+   "pm2_5": 7.8
   },
   {
    "lat": 8.0,
    "lon": 119.0,
-   "pm2_5": 7.2
-  },
-  {
-   "lat": 8.0,
-   "lon": 120.0,
    "pm2_5": 7.3
   },
   {
    "lat": 8.0,
+   "lon": 120.0,
+   "pm2_5": 7.7
+  },
+  {
+   "lat": 8.0,
    "lon": 121.0,
    "pm2_5": 7.2
   },
   {
    "lat": 8.0,
    "lon": 122.0,
-   "pm2_5": 3.3
+   "pm2_5": 3.5
   },
   {
    "lat": 8.0,
    "lon": 123.0,
-   "pm2_5": 3.6
+   "pm2_5": 3.7
   },
   {
    "lat": 8.0,
    "lon": 124.0,
-   "pm2_5": 5.5
+   "pm2_5": 5.4
   },
   {
    "lat": 8.0,
    "lon": 125.0,
-   "pm2_5": 3.0
-  },
-  {
-   "lat": 8.0,
-   "lon": 126.0,
    "pm2_5": 2.9
   },
   {
    "lat": 8.0,
+   "lon": 126.0,
+   "pm2_5": 3.2
+  },
+  {
+   "lat": 8.0,
    "lon": 127.0,
-   "pm2_5": 8.7
+   "pm2_5": 8.8
   },
   {
    "lat": 9.0,
    "lon": 116.0,
-   "pm2_5": 9.4
+   "pm2_5": 9.5
   },
   {
    "lat": 9.0,
    "lon": 117.0,
-   "pm2_5": 6.2
+   "pm2_5": 6.4
   },
   {
    "lat": 9.0,
    "lon": 118.0,
-   "pm2_5": 3.7
+   "pm2_5": 4.1
   },
   {
    "lat": 9.0,
    "lon": 119.0,
-   "pm2_5": 8.1
+   "pm2_5": 7.8
   },
   {
    "lat": 9.0,
    "lon": 120.0,
-   "pm2_5": 6.5
+   "pm2_5": 6.3
   },
   {
    "lat": 9.0,
    "lon": 121.0,
-   "pm2_5": 5.7
+   "pm2_5": 5.8
   },
   {
    "lat": 9.0,
    "lon": 122.0,
-   "pm2_5": 6.2
+   "pm2_5": 6.6
   },
   {
    "lat": 9.0,
    "lon": 123.0,
-   "pm2_5": 3.1
+   "pm2_5": 3.4
   },
   {
    "lat": 9.0,
    "lon": 124.0,
-   "pm2_5": 5.0
+   "pm2_5": 5.1
   },
   {
    "lat": 9.0,
@@ -7867,17 +7867,17 @@
   {
    "lat": 9.0,
    "lon": 126.0,
-   "pm2_5": 3.4
+   "pm2_5": 4.2
   },
   {
    "lat": 9.0,
    "lon": 127.0,
-   "pm2_5": 12.7
+   "pm2_5": 12.3
   },
   {
    "lat": 10.0,
    "lon": 116.0,
-   "pm2_5": 10.2
+   "pm2_5": 10.3
   },
   {
    "lat": 10.0,
@@ -7887,12 +7887,12 @@
   {
    "lat": 10.0,
    "lon": 118.0,
-   "pm2_5": 6.3
+   "pm2_5": 6.5
   },
   {
    "lat": 10.0,
    "lon": 119.0,
-   "pm2_5": 4.2
+   "pm2_5": 4.4
   },
   {
    "lat": 10.0,
@@ -7907,12 +7907,12 @@
   {
    "lat": 10.0,
    "lon": 122.0,
-   "pm2_5": 5.1
+   "pm2_5": 5.2
   },
   {
    "lat": 10.0,
    "lon": 123.0,
-   "pm2_5": 4.2
+   "pm2_5": 4.6
   },
   {
    "lat": 10.0,
@@ -7927,27 +7927,27 @@
   {
    "lat": 10.0,
    "lon": 126.0,
-   "pm2_5": 5.7
+   "pm2_5": 6.8
   },
   {
    "lat": 10.0,
    "lon": 127.0,
-   "pm2_5": 11.8
+   "pm2_5": 11.3
   },
   {
    "lat": 11.0,
    "lon": 116.0,
-   "pm2_5": 8.6
+   "pm2_5": 8.7
   },
   {
    "lat": 11.0,
    "lon": 117.0,
-   "pm2_5": 10.3
+   "pm2_5": 10.6
   },
   {
    "lat": 11.0,
    "lon": 118.0,
-   "pm2_5": 8.4
+   "pm2_5": 7.9
   },
   {
    "lat": 11.0,
@@ -7957,37 +7957,37 @@
   {
    "lat": 11.0,
    "lon": 120.0,
-   "pm2_5": 2.8
-  },
-  {
-   "lat": 11.0,
-   "lon": 121.0,
-   "pm2_5": 2.9
-  },
-  {
-   "lat": 11.0,
-   "lon": 122.0,
-   "pm2_5": 3.5
-  },
-  {
-   "lat": 11.0,
-   "lon": 123.0,
    "pm2_5": 2.7
   },
   {
    "lat": 11.0,
+   "lon": 121.0,
+   "pm2_5": 3.0
+  },
+  {
+   "lat": 11.0,
+   "lon": 122.0,
+   "pm2_5": 3.7
+  },
+  {
+   "lat": 11.0,
+   "lon": 123.0,
+   "pm2_5": 3.1
+  },
+  {
+   "lat": 11.0,
    "lon": 124.0,
-   "pm2_5": 4.1
+   "pm2_5": 4.4
   },
   {
    "lat": 11.0,
    "lon": 125.0,
-   "pm2_5": 4.1
+   "pm2_5": 4.2
   },
   {
    "lat": 11.0,
    "lon": 126.0,
-   "pm2_5": 6.9
+   "pm2_5": 7.0
   },
   {
    "lat": 11.0,
@@ -7997,17 +7997,17 @@
   {
    "lat": 12.0,
    "lon": 116.0,
-   "pm2_5": 8.2
+   "pm2_5": 8.7
   },
   {
    "lat": 12.0,
    "lon": 117.0,
-   "pm2_5": 9.0
+   "pm2_5": 9.2
   },
   {
    "lat": 12.0,
    "lon": 118.0,
-   "pm2_5": 8.3
+   "pm2_5": 8.2
   },
   {
    "lat": 12.0,
@@ -8017,7 +8017,7 @@
   {
    "lat": 12.0,
    "lon": 120.0,
-   "pm2_5": 3.4
+   "pm2_5": 3.6
   },
   {
    "lat": 12.0,
@@ -8032,117 +8032,117 @@
   {
    "lat": 12.0,
    "lon": 123.0,
-   "pm2_5": 2.6
+   "pm2_5": 2.8
   },
   {
    "lat": 12.0,
    "lon": 124.0,
-   "pm2_5": 3.3
+   "pm2_5": 3.4
   },
   {
    "lat": 12.0,
    "lon": 125.0,
-   "pm2_5": 4.7
+   "pm2_5": 5.1
   },
   {
    "lat": 12.0,
    "lon": 126.0,
-   "pm2_5": 9.6
+   "pm2_5": 9.7
   },
   {
    "lat": 12.0,
    "lon": 127.0,
-   "pm2_5": 8.8
+   "pm2_5": 8.7
   },
   {
    "lat": 13.0,
    "lon": 116.0,
-   "pm2_5": 11.8
+   "pm2_5": 11.0
   },
   {
    "lat": 13.0,
    "lon": 117.0,
-   "pm2_5": 9.3
+   "pm2_5": 9.5
   },
   {
    "lat": 13.0,
    "lon": 118.0,
-   "pm2_5": 10.3
+   "pm2_5": 10.5
   },
   {
    "lat": 13.0,
    "lon": 119.0,
-   "pm2_5": 7.2
+   "pm2_5": 8.2
   },
   {
    "lat": 13.0,
    "lon": 120.0,
-   "pm2_5": 4.4
+   "pm2_5": 5.0
   },
   {
    "lat": 13.0,
    "lon": 121.0,
-   "pm2_5": 2.7
-  },
-  {
-   "lat": 13.0,
-   "lon": 122.0,
    "pm2_5": 3.1
   },
   {
    "lat": 13.0,
+   "lon": 122.0,
+   "pm2_5": 3.3
+  },
+  {
+   "lat": 13.0,
    "lon": 123.0,
-   "pm2_5": 4.3
+   "pm2_5": 3.9
   },
   {
    "lat": 13.0,
    "lon": 124.0,
-   "pm2_5": 4.5
+   "pm2_5": 5.0
   },
   {
    "lat": 13.0,
    "lon": 125.0,
-   "pm2_5": 8.0
+   "pm2_5": 8.5
   },
   {
    "lat": 13.0,
    "lon": 126.0,
-   "pm2_5": 9.3
+   "pm2_5": 9.8
   },
   {
    "lat": 13.0,
    "lon": 127.0,
-   "pm2_5": 11.0
+   "pm2_5": 11.3
   },
   {
    "lat": 14.0,
    "lon": 116.0,
-   "pm2_5": 13.5
+   "pm2_5": 13.1
   },
   {
    "lat": 14.0,
    "lon": 117.0,
-   "pm2_5": 10.1
+   "pm2_5": 10.3
   },
   {
    "lat": 14.0,
    "lon": 118.0,
-   "pm2_5": 10.1
+   "pm2_5": 10.5
   },
   {
    "lat": 14.0,
    "lon": 119.0,
-   "pm2_5": 7.9
+   "pm2_5": 9.4
   },
   {
    "lat": 14.0,
    "lon": 120.0,
-   "pm2_5": 7.3
+   "pm2_5": 9.5
   },
   {
    "lat": 14.0,
    "lon": 121.0,
-   "pm2_5": 5.7
+   "pm2_5": 6.1
   },
   {
    "lat": 14.0,
@@ -8152,17 +8152,17 @@
   {
    "lat": 14.0,
    "lon": 123.0,
-   "pm2_5": 3.4
+   "pm2_5": 3.6
   },
   {
    "lat": 14.0,
    "lon": 124.0,
-   "pm2_5": 5.4
+   "pm2_5": 5.7
   },
   {
    "lat": 14.0,
    "lon": 125.0,
-   "pm2_5": 8.4
+   "pm2_5": 8.8
   },
   {
    "lat": 14.0,
@@ -8172,7 +8172,7 @@
   {
    "lat": 14.0,
    "lon": 127.0,
-   "pm2_5": 9.7
+   "pm2_5": 10.0
   },
   {
    "lat": 15.0,
@@ -8182,47 +8182,47 @@
   {
    "lat": 15.0,
    "lon": 117.0,
-   "pm2_5": 12.4
+   "pm2_5": 13.2
   },
   {
    "lat": 15.0,
    "lon": 118.0,
-   "pm2_5": 11.0
+   "pm2_5": 11.1
   },
   {
    "lat": 15.0,
    "lon": 119.0,
-   "pm2_5": 12.1
+   "pm2_5": 12.9
   },
   {
    "lat": 15.0,
    "lon": 120.0,
-   "pm2_5": 10.7
+   "pm2_5": 12.4
   },
   {
    "lat": 15.0,
    "lon": 121.0,
-   "pm2_5": 3.3
+   "pm2_5": 2.8
   },
   {
    "lat": 15.0,
    "lon": 122.0,
-   "pm2_5": 6.1
+   "pm2_5": 5.8
   },
   {
    "lat": 15.0,
    "lon": 123.0,
-   "pm2_5": 7.2
+   "pm2_5": 6.9
   },
   {
    "lat": 15.0,
    "lon": 124.0,
-   "pm2_5": 7.1
+   "pm2_5": 6.9
   },
   {
    "lat": 15.0,
    "lon": 125.0,
-   "pm2_5": 7.7
+   "pm2_5": 7.8
   },
   {
    "lat": 15.0,
@@ -8232,32 +8232,32 @@
   {
    "lat": 15.0,
    "lon": 127.0,
-   "pm2_5": 7.7
+   "pm2_5": 7.9
   },
   {
    "lat": 16.0,
    "lon": 116.0,
-   "pm2_5": 10.4
+   "pm2_5": 10.7
   },
   {
    "lat": 16.0,
    "lon": 117.0,
-   "pm2_5": 11.8
+   "pm2_5": 11.9
   },
   {
    "lat": 16.0,
    "lon": 118.0,
-   "pm2_5": 10.5
+   "pm2_5": 10.6
   },
   {
    "lat": 16.0,
    "lon": 119.0,
-   "pm2_5": 14.9
+   "pm2_5": 16.8
   },
   {
    "lat": 16.0,
    "lon": 120.0,
-   "pm2_5": 8.2
+   "pm2_5": 7.9
   },
   {
    "lat": 16.0,
@@ -8267,27 +8267,27 @@
   {
    "lat": 16.0,
    "lon": 122.0,
-   "pm2_5": 3.5
+   "pm2_5": 3.4
   },
   {
    "lat": 16.0,
    "lon": 123.0,
-   "pm2_5": 7.3
+   "pm2_5": 7.6
   },
   {
    "lat": 16.0,
    "lon": 124.0,
-   "pm2_5": 8.4
+   "pm2_5": 8.0
   },
   {
    "lat": 16.0,
    "lon": 125.0,
-   "pm2_5": 8.4
+   "pm2_5": 8.3
   },
   {
    "lat": 16.0,
    "lon": 126.0,
-   "pm2_5": 9.0
+   "pm2_5": 8.7
   },
   {
    "lat": 16.0,
@@ -8297,67 +8297,67 @@
   {
    "lat": 17.0,
    "lon": 116.0,
-   "pm2_5": 10.2
+   "pm2_5": 10.3
   },
   {
    "lat": 17.0,
    "lon": 117.0,
-   "pm2_5": 12.8
+   "pm2_5": 12.4
   },
   {
    "lat": 17.0,
    "lon": 118.0,
-   "pm2_5": 10.6
+   "pm2_5": 10.2
   },
   {
    "lat": 17.0,
    "lon": 119.0,
-   "pm2_5": 8.9
+   "pm2_5": 9.0
   },
   {
    "lat": 17.0,
    "lon": 120.0,
-   "pm2_5": 5.1
+   "pm2_5": 5.4
   },
   {
    "lat": 17.0,
    "lon": 121.0,
-   "pm2_5": 1.6
+   "pm2_5": 1.5
   },
   {
    "lat": 17.0,
    "lon": 122.0,
-   "pm2_5": 3.9
+   "pm2_5": 4.6
   },
   {
    "lat": 17.0,
    "lon": 123.0,
-   "pm2_5": 10.1
+   "pm2_5": 10.4
   },
   {
    "lat": 17.0,
    "lon": 124.0,
-   "pm2_5": 10.5
+   "pm2_5": 10.7
   },
   {
    "lat": 17.0,
    "lon": 125.0,
-   "pm2_5": 10.1
+   "pm2_5": 10.7
   },
   {
    "lat": 17.0,
    "lon": 126.0,
-   "pm2_5": 11.1
+   "pm2_5": 10.9
   },
   {
    "lat": 17.0,
    "lon": 127.0,
-   "pm2_5": 12.7
+   "pm2_5": 11.4
   },
   {
    "lat": 18.0,
    "lon": 116.0,
-   "pm2_5": 14.4
+   "pm2_5": 13.0
   },
   {
    "lat": 18.0,
@@ -8367,22 +8367,22 @@
   {
    "lat": 18.0,
    "lon": 118.0,
-   "pm2_5": 11.8
+   "pm2_5": 11.9
   },
   {
    "lat": 18.0,
    "lon": 119.0,
-   "pm2_5": 10.3
+   "pm2_5": 10.5
   },
   {
    "lat": 18.0,
    "lon": 120.0,
-   "pm2_5": 7.6
+   "pm2_5": 8.3
   },
   {
    "lat": 18.0,
    "lon": 121.0,
-   "pm2_5": 2.9
+   "pm2_5": 3.3
   },
   {
    "lat": 18.0,
@@ -8392,52 +8392,52 @@
   {
    "lat": 18.0,
    "lon": 123.0,
-   "pm2_5": 9.2
+   "pm2_5": 9.5
   },
   {
    "lat": 18.0,
    "lon": 124.0,
-   "pm2_5": 11.3
+   "pm2_5": 12.2
   },
   {
    "lat": 18.0,
    "lon": 125.0,
-   "pm2_5": 13.3
+   "pm2_5": 13.4
   },
   {
    "lat": 18.0,
    "lon": 126.0,
-   "pm2_5": 15.5
+   "pm2_5": 15.9
   },
   {
    "lat": 18.0,
    "lon": 127.0,
-   "pm2_5": 15.4
+   "pm2_5": 14.6
   },
   {
    "lat": 19.0,
    "lon": 116.0,
-   "pm2_5": 20.8
+   "pm2_5": 19.4
   },
   {
    "lat": 19.0,
    "lon": 117.0,
-   "pm2_5": 13.0
+   "pm2_5": 12.9
   },
   {
    "lat": 19.0,
    "lon": 118.0,
-   "pm2_5": 12.6
+   "pm2_5": 12.9
   },
   {
    "lat": 19.0,
    "lon": 119.0,
-   "pm2_5": 12.4
+   "pm2_5": 13.9
   },
   {
    "lat": 19.0,
    "lon": 120.0,
-   "pm2_5": 13.8
+   "pm2_5": 13.9
   },
   {
    "lat": 19.0,
@@ -8447,47 +8447,47 @@
   {
    "lat": 19.0,
    "lon": 122.0,
-   "pm2_5": 7.5
+   "pm2_5": 7.1
   },
   {
    "lat": 19.0,
    "lon": 123.0,
-   "pm2_5": 9.9
+   "pm2_5": 10.2
   },
   {
    "lat": 19.0,
    "lon": 124.0,
-   "pm2_5": 10.5
+   "pm2_5": 10.9
   },
   {
    "lat": 19.0,
    "lon": 125.0,
-   "pm2_5": 11.5
+   "pm2_5": 11.9
   },
   {
    "lat": 19.0,
    "lon": 126.0,
-   "pm2_5": 12.2
+   "pm2_5": 12.5
   },
   {
    "lat": 19.0,
    "lon": 127.0,
-   "pm2_5": 11.2
+   "pm2_5": 11.0
   },
   {
    "lat": 20.0,
    "lon": 116.0,
-   "pm2_5": 20.0
+   "pm2_5": 18.6
   },
   {
    "lat": 20.0,
    "lon": 117.0,
-   "pm2_5": 17.2
+   "pm2_5": 17.4
   },
   {
    "lat": 20.0,
    "lon": 118.0,
-   "pm2_5": 15.0
+   "pm2_5": 14.9
   },
   {
    "lat": 20.0,
@@ -8497,7 +8497,7 @@
   {
    "lat": 20.0,
    "lon": 120.0,
-   "pm2_5": 12.6
+   "pm2_5": 13.0
   },
   {
    "lat": 20.0,
@@ -8507,22 +8507,22 @@
   {
    "lat": 20.0,
    "lon": 122.0,
-   "pm2_5": 11.1
+   "pm2_5": 10.7
   },
   {
    "lat": 20.0,
    "lon": 123.0,
-   "pm2_5": 12.5
+   "pm2_5": 12.7
   },
   {
    "lat": 20.0,
    "lon": 124.0,
-   "pm2_5": 11.9
+   "pm2_5": 11.6
   },
   {
    "lat": 20.0,
    "lon": 125.0,
-   "pm2_5": 11.1
+   "pm2_5": 11.4
   },
   {
    "lat": 20.0,
@@ -8532,7 +8532,7 @@
   {
    "lat": 20.0,
    "lon": 127.0,
-   "pm2_5": 9.9
+   "pm2_5": 9.5
   }
  ],
  "backtest": {
@@ -8640,39 +8640,39 @@
   "horizons": [
    {
     "horizon_h": 1,
-    "n": 655,
-    "model_mae": 0.742,
-    "naive_mae": 0.821,
-    "openmeteo_mae": 0.517,
-    "openmeteo_n": 655,
-    "band_coverage_pct": 67.6
+    "n": 660,
+    "model_mae": 0.739,
+    "naive_mae": 0.819,
+    "openmeteo_mae": 0.513,
+    "openmeteo_n": 660,
+    "band_coverage_pct": 67.7
    },
    {
     "horizon_h": 6,
-    "n": 635,
-    "model_mae": 1.512,
-    "naive_mae": 1.806,
-    "openmeteo_mae": 0.711,
-    "openmeteo_n": 635,
-    "band_coverage_pct": 86.8
+    "n": 640,
+    "model_mae": 1.511,
+    "naive_mae": 1.809,
+    "openmeteo_mae": 0.706,
+    "openmeteo_n": 640,
+    "band_coverage_pct": 86.7
    },
    {
     "horizon_h": 12,
-    "n": 610,
-    "model_mae": 2.078,
-    "naive_mae": 2.6,
-    "openmeteo_mae": 0.923,
-    "openmeteo_n": 610,
-    "band_coverage_pct": 82.6
+    "n": 615,
+    "model_mae": 2.07,
+    "naive_mae": 2.596,
+    "openmeteo_mae": 0.92,
+    "openmeteo_n": 615,
+    "band_coverage_pct": 82.8
    },
    {
     "horizon_h": 24,
-    "n": 555,
-    "model_mae": 2.014,
-    "naive_mae": 2.326,
-    "openmeteo_mae": 1.161,
-    "openmeteo_n": 555,
-    "band_coverage_pct": 85.4
+    "n": 560,
+    "model_mae": 2.007,
+    "naive_mae": 2.32,
+    "openmeteo_mae": 1.157,
+    "openmeteo_n": 560,
+    "band_coverage_pct": 85.5
    }
   ]
  },
